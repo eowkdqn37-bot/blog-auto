@@ -1,0 +1,31 @@
+name: 처음 설정 (연결 확인 · 필수 페이지 만들기)
+
+on:
+  workflow_dispatch:
+    inputs:
+      create_pages:
+        description: "소개·개인정보처리방침·문의·면책 페이지 만들기"
+        type: boolean
+        default: true
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      SHEET_ID: ${{ vars.SHEET_ID }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 연결 확인
+        run: python -m blog_auto.auth_check
+      - name: 필수 페이지 만들기
+        if: ${{ inputs.create_pages }}
+        run: python -m blog_auto.pages
