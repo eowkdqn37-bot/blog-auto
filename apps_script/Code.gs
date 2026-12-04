@@ -1,0 +1,105 @@
+/**
+ * 블로그 자동 발행 (구글 Apps Script)
+ *
+ * GitHub 저장소 posts/ready/ 에 새 글 파일이 올라오면, Blogger의 "이메일로 게시" 주소로
+ * 보내 블로그에 발행하고, 키워드 시트에 결과를 적습니다. 구글 클라우드 설정이 필요 없습니다.
+ *
+ * 처음 한 번: 위쪽 함수 목록에서 setup 을 고르고 ▶ 실행 → 권한 허용.
+ */
+const CONFIG = {
+  REPO: 'eowkdqn37-bot/blog-auto',
+  BRANCH: 'main',
+  SHEET_ID: '1-xIzCW3yp3bhF30rGm5Q00tUfYuh7LQEnWKnYxR3Axc',
+  SHEET_TAB: '글목록',
+  SETTINGS_TAB: '설정',
+  BLOG_FEED: 'https://eowkdqn37.blogspot.com/feeds/posts/default?alt=json&max-results=50',
+  MAX_PER_RUN: 2,
+};
+
+function setup() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('checkAndPublish').timeBased().everyHours(1).create();
+  checkAndPublish();
+  Logger.log('설정 완료: 1시간마다 새 글을 확인합니다.');
+}
+
+function checkAndPublish() {
+  var ss = SpreadsheetApp.openById(CONFIG.SHEET_ID);
+  var address = String(ss.getSheetByName(CONFIG.SETTINGS_TAB).getRange('B1').getValue()).trim();
+  if (address.indexOf('@blogger.com') < 0) {
+    Logger.log('설정 탭 B1 칸에 Blogger 게시용 이메일 주소(...@blogger.com)를 넣어 주세요.');
+    return;
+  }
+  var props = PropertiesService.getScriptProperties();
+  var sent = JSON.parse(props.getProperty('sent') || '[]');
+  var files = listReadyFiles_();
+  var count = 0;
+  files.forEach(function (f) {
+    if (count >= CONFIG.MAX_PER_RUN || sent.indexOf(f.name) >= 0) return;
+    var post = parsePost_(UrlFetchApp.fetch(f.download_url).getContentText('UTF-8'));
+    if (!post) { Logger.log('형식 오류로 건너뜀: ' + f.name); sent.push(f.name); return; }
+    MailApp.sendEmail({ to: address, subject: post.title, htmlBody: post.html, name: 'blog-auto' });
+    markRow_(ss, post.keyword, ['완료', post.title, '확인중', now_(), '이메일 발행']);
+    sent.push(f.name);
+    count++;
+    Logger.log('발행 요청: ' + post.title);
+  });
+  props.setProperty('sent', JSON.stringify(sent.slice(-300)));
+  fillUrls_(ss);
+}
+
+function listReadyFiles_() {
+  var url = 'https://api.github.com/repos/' + CONFIG.REPO + '/contents/posts/ready?ref=' + CONFIG.BRANCH;
+  var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true, headers: { Accept: 'application/vnd.github+json' } });
+  if (res.getResponseCode() !== 200) { Logger.log('GitHub 읽기 실패: ' + res.getResponseCode()); return []; }
+  return JSON.parse(res.getContentText())
+    .filter(function (f) { return /\.html$/.test(f.name); })
+    .sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+}
+
+function parsePost_(text) {
+  var m = text.match(/^\s*---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+  if (!m) return null;
+  var meta = {};
+  m[1].split('\n').forEach(function (line) {
+    var i = line.indexOf(':');
+    if (i > 0) meta[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim();
+  });
+  if (!meta.title || m[2].length < 1000) return null;
+  return { keyword: meta.keyword || '', title: meta.title, html: m[2].trim() };
+}
+
+function markRow_(ss, keyword, values) {
+  var sh = ss.getSheetByName(CONFIG.SHEET_TAB);
+  var data = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 1).getValues();
+  var norm = function (s) { return String(s).replace(/\s/g, '').toLowerCase(); };
+  for (var r = 1; r < data.length; r++) {
+    if (norm(data[r][0]) === norm(keyword)) {
+      sh.getRange(r + 1, 3, 1, 5).setValues([values]);
+      return;
+    }
+  }
+  sh.appendRow([keyword, ''].concat(values));
+}
+
+function fillUrls_(ss) {
+  var sh = ss.getSheetByName(CONFIG.SHEET_TAB);
+  var last = sh.getLastRow();
+  if (last < 2) return;
+  var rows = sh.getRange(2, 4, last - 1, 2).getValues();
+  if (!rows.some(function (r) { return r[1] === '확인중'; })) return;
+  var res = UrlFetchApp.fetch(CONFIG.BLOG_FEED, { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) return;
+  var links = {};
+  (JSON.parse(res.getContentText()).feed.entry || []).forEach(function (e) {
+    var alt = (e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0];
+    if (alt) links[e.title.$t.trim()] = alt.href;
+  });
+  rows.forEach(function (r, i) {
+    if (r[1] === '확인중' && links[String(r[0]).trim()]) sh.getRange(i + 2, 5).setValue(links[String(r[0]).trim()]);
+  });
+}
+
+function now_() {
+  return Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
+}

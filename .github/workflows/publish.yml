@@ -1,10 +1,12 @@
 name: 블로그 자동 발행
 
-# 매일 Claude 예약 작업이 posts/ready/ 에 글 파일을 올리면 자동으로 블로그에 발행합니다.
+# (선택) Blogger API로 발행하는 방법. 기본은 apps_script/Code.gs 입니다.
 on:
-  push:
-    branches: [main, "claude/**"]
-    paths: ["posts/ready/**", "posts/new_keywords.txt"]
+  # 지금은 구글 Apps Script(이메일로 게시)가 발행합니다. 구글 클라우드 OAuth를 설정한 경우에만
+  # 아래 push 트리거를 다시 켜세요.
+  # push:
+  #   branches: [main, "claude/**"]
+  #   paths: ["posts/ready/**", "posts/new_keywords.txt"]
   workflow_dispatch:
 
 permissions:
