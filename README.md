@@ -5,9 +5,10 @@
 ## 어떻게 움직이나요 (추가 비용 없음)
 
 1. 매일 정해진 시간에 Claude 유료 구독의 **예약 작업**이 실행됩니다.
-2. Claude가 [키워드 목록 구글 시트](https://docs.google.com/spreadsheets/d/1-xIzCW3yp3bhF30rGm5Q00tUfYuh7LQEnWKnYxR3Axc/edit)에서 상태가 **대기**인 첫 키워드를 고르고(**작성중**으로 표시), 웹에서 최신 공식 자료를 확인해 글을 씁니다. 절차와 글 규칙은 [WRITING_GUIDE.md](WRITING_GUIDE.md)에 있습니다.
+2. Claude가 [키워드 목록 구글 시트](https://docs.google.com/spreadsheets/d/1-xIzCW3yp3bhF30rGm5Q00tUfYuh7LQEnWKnYxR3Axc/edit)에서 상태가 **대기**인 첫 키워드를 고르고, 웹에서 최신 공식 자료를 확인해 글을 씁니다. 절차와 글 규칙은 [WRITING_GUIDE.md](WRITING_GUIDE.md)에 있습니다.
 3. 글 파일을 이 저장소의 `posts/ready/`에 올리면, GitHub Actions가 블로그에 발행하고 시트에 **완료 / 제목 / 글주소 / 발행일**을 적습니다. 문제가 있으면 **실패**와 이유를 적습니다.
 4. 대기 키워드가 5개보다 적어지면 Claude가 새 키워드 10개를 시트에 추가합니다.
+5. 저장소의 `posts/queue.csv`는 시트의 사본입니다 (발행할 때마다 자동 갱신). 직접 고치지 말고 시트를 고쳐 주세요.
 
 시트에서 직접 할 수 있는 일:
 - 쓰고 싶은 주제는 맨 아래 줄에 키워드를 적고 상태를 **대기**로 두세요.

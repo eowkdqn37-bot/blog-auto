@@ -54,3 +54,15 @@ def test_publish_ready(work, monkeypatch):
     assert topics["2027년 기초연금 선정기준액과 수급자격"].status == queue.DONE
     assert topics["2027년 기초연금 선정기준액과 수급자격"].extra[4] == "https://x/1"
     assert topics["새 키워드"].status == queue.FAILED
+
+
+def test_sync_import_export(work):
+    from blog_auto import sync
+    q = queue.CsvQueue()
+    open("posts/new_keywords.txt", "w").write("# 메모\n새 지원금 | 정부지원금\n에너지바우처 신청 자격과 금액 | 정부지원금\n")
+    sync.import_new(q)
+    names = [t.keyword for t in q.all()]
+    assert names.count("새 지원금") == 1 and names.count("에너지바우처 신청 자격과 금액") == 1
+    assert not os.path.exists("posts/new_keywords.txt")
+    sync.export(q)
+    assert "새 지원금" in open("posts/queue.csv", encoding="utf-8").read()
