@@ -1,17 +1,11 @@
 name: 블로그 자동 발행
 
+# 매일 Claude 예약 작업이 posts/ready/ 에 글 파일을 올리면 자동으로 블로그에 발행합니다.
 on:
-  schedule:
-    - cron: "0 22 * * *"   # 매일 오전 7시 (한국시간)
+  push:
+    branches: [main, "claude/**"]
+    paths: ["posts/ready/**"]
   workflow_dispatch:
-    inputs:
-      count:
-        description: "이번에 쓸 글 수"
-        default: "1"
-      dry_run:
-        description: "연습 모드 (블로그에 올리지 않음)"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -23,15 +17,13 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 15
     env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
       SHEET_ID: ${{ vars.SHEET_ID }}
       PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'live' }}
-      POSTS_PER_RUN: ${{ inputs.count || vars.POSTS_PER_RUN || '1' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,18 +31,13 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: 글 작성 및 발행
-        run: python -m blog_auto.main ${{ inputs.dry_run && '--dry-run' || '' }}
-      - name: 연습 모드 결과 보관
-        if: ${{ inputs.dry_run }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: draft-posts
-          path: out/
-      - name: 키워드 목록(topics.csv) 저장
-        if: ${{ always() && vars.SHEET_ID == '' && !inputs.dry_run }}
+      - name: 글 발행
+        id: publish
+        run: python -m blog_auto.publish_ready
+      - name: 발행 기록 저장
+        if: ${{ always() }}
         run: |
           git config user.name "blog-auto bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add topics.csv
-          git diff --cached --quiet || (git commit -m "발행 기록 업데이트" && git push)
+          git add -A posts topics.csv
+          git diff --cached --quiet || (git commit -m "발행 기록 업데이트" && git pull --rebase -q && git push)

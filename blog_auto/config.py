@@ -14,17 +14,5 @@ SHEET_ID = os.environ.get("SHEET_ID", "")
 SHEET_TAB = os.environ.get("SHEET_TAB", "글목록")
 TOPICS_CSV = os.environ.get("TOPICS_CSV", "topics.csv")
 
-# Writing
-MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
-NICHE = os.environ.get(
-    "BLOG_NICHE",
-    "5060 세대를 위한 정부지원금·복지제도, 국민연금·기초연금·주택연금 등 노후 재무, "
-    "건강보험·실손보험, 중장년 건강관리 정보",
-)
-AUDIENCE = os.environ.get("BLOG_AUDIENCE", "50~60대와 그 자녀 세대")
-
 # "live" publishes immediately, "draft" saves as a Blogger draft for review
 PUBLISH_MODE = os.environ.get("PUBLISH_MODE", "live").strip().lower()
-POSTS_PER_RUN = int(os.environ.get("POSTS_PER_RUN", "1") or 1)
-# When fewer than this many keywords are waiting, Claude adds new ones
-MIN_QUEUE = int(os.environ.get("MIN_QUEUE", "5") or 5)
