@@ -14,7 +14,7 @@
 3. **글쓰기**: 아래 "글 규칙"대로 `posts/ready/YYYY-MM-DD-짧은영문슬러그.html` 파일을 만듭니다. keyword는 queue.csv의 키워드를 글자 그대로 씁니다.
 4. **검사**: `python -m blog_auto.post_file posts/ready/<새 파일>` 이 ✓ 가 될 때까지 고칩니다.
 5. **기록**: `posts/queue.csv`에서 그 줄의 상태를 `작성완료`, 제목(D열), 발행일(F열, YYYY-MM-DD)로 바꿉니다.
-6. **올리기**: 새 글 파일과 `posts/queue.csv`만 커밋하고 `main`에 push 합니다 (메시지: `글 추가: <제목>`). 1시간 안에 구글 Apps Script가 이 파일을 Blogger "이메일로 게시" 주소로 보내 발행하고, 구글 시트에 `완료`와 글 주소를 적습니다. 이미 올라간 파일은 지우거나 고치지 마세요.
+6. **올리기**: 새 글 파일과 `posts/queue.csv`만 커밋하고 `main`에 push 합니다 (메시지: `글 추가: <제목>`). GitHub Actions가 `posts/ready_list.txt`를 자동으로 갱신하고, 1시간 안에 구글 Apps Script가 이 파일을 Blogger "이메일로 게시" 주소로 보내 발행하고, 구글 시트에 `완료`와 글 주소를 적습니다. 이미 올라간 파일은 지우거나 고치지 마세요.
 
 ## 파일 형식
 ```

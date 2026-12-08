@@ -36,7 +36,9 @@ function checkAndPublish() {
   var count = 0;
   files.forEach(function (f) {
     if (count >= CONFIG.MAX_PER_RUN || sent.indexOf(f.name) >= 0) return;
-    var post = parsePost_(UrlFetchApp.fetch(f.download_url).getContentText('UTF-8'));
+    var r = UrlFetchApp.fetch(f.download_url, { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) { Logger.log('글 파일 읽기 실패(' + r.getResponseCode() + '): ' + f.name); return; }
+    var post = parsePost_(r.getContentText('UTF-8'));
     if (!post) { Logger.log('형식 오류로 건너뜀: ' + f.name); sent.push(f.name); return; }
     MailApp.sendEmail({ to: address, subject: post.title, htmlBody: post.html, name: 'blog-auto' });
     markRow_(ss, post.keyword, ['완료', post.title, '확인중', now_(), '이메일 발행']);
@@ -45,16 +47,20 @@ function checkAndPublish() {
     Logger.log('발행 요청: ' + post.title);
   });
   props.setProperty('sent', JSON.stringify(sent.slice(-300)));
+  Logger.log('확인 완료: 대기 글 ' + files.length + '개, 이번에 보낸 글 ' + count + '개');
   fillUrls_(ss);
 }
 
 function listReadyFiles_() {
-  var url = 'https://api.github.com/repos/' + CONFIG.REPO + '/contents/posts/ready?ref=' + CONFIG.BRANCH;
-  var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true, headers: { Accept: 'application/vnd.github+json' } });
-  if (res.getResponseCode() !== 200) { Logger.log('GitHub 읽기 실패: ' + res.getResponseCode()); return []; }
-  return JSON.parse(res.getContentText())
-    .filter(function (f) { return /\.html$/.test(f.name); })
-    .sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+  // raw.githubusercontent.com (GitHub API는 구글 서버에서 자주 막혀서 사용하지 않음)
+  var base = 'https://raw.githubusercontent.com/' + CONFIG.REPO + '/' + CONFIG.BRANCH + '/posts/';
+  var res = UrlFetchApp.fetch(base + 'ready_list.txt?t=' + Date.now(), { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) { Logger.log('글 목록 읽기 실패: ' + res.getResponseCode()); return []; }
+  return res.getContentText().split('\n')
+    .map(function (s) { return s.trim(); })
+    .filter(function (s) { return /\.html$/.test(s); })
+    .sort()
+    .map(function (n) { return { name: n, download_url: base + 'ready/' + encodeURIComponent(n) }; });
 }
 
 function parsePost_(text) {
