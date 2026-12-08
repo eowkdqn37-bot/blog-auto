@@ -12,6 +12,10 @@ import re
 import sys
 from dataclasses import dataclass
 
+# 애드센스 심사에서 "AI가 찍어낸 글"처럼 보이게 하는 판에 박힌 표현
+BOILERPLATE = ["이웃 여러분", "알아보겠습니다", "풍요로운 노후", "도움이 되셨길", "도움이 되셨으면",
+               "댓글로 남겨", "총정리", "완벽 정리", "완벽정리", "당신도", "놓치면 손해", "서론", "본론"]
+
 FORBIDDEN = re.compile(r"<\s*/?\s*(script|style|iframe|html|head|body|h1)\b[^>]*>", re.I)
 
 
@@ -48,12 +52,17 @@ def problems(p: Post) -> list[str]:
     if not 10 <= len(p.title) <= 70:
         out.append(f"제목 길이가 {len(p.title)}자입니다 (10~70자).")
     text = re.sub(r"<[^>]+>", "", p.html)
-    if len(text) < 2000:
-        out.append(f"본문이 {len(text)}자로 너무 짧습니다 (2,000자 이상).")
+    if len(text) < 2500:
+        out.append(f"본문이 {len(text)}자로 너무 짧습니다 (2,500자 이상).")
+    found = [w for w in BOILERPLATE if w in p.title or w in text]
+    if found:
+        out.append("판에 박힌 표현을 빼 주세요: " + ", ".join(found))
+    if "기준 공개 자료를 바탕으로 작성" not in text:
+        out.append("맨 끝 '○년 ○월 ○일 기준 공개 자료를 바탕으로 작성했습니다' 문장이 없습니다.")
     if FORBIDDEN.search(p.html):
         out.append("script/style/iframe/h1 등 쓰면 안 되는 태그가 있습니다.")
-    if p.html.count("<h2") < 4:
-        out.append("<h2> 소제목이 4개 이상 필요합니다.")
+    if p.html.count("<h2") < 5:
+        out.append("<h2> 소제목이 5개 이상 필요합니다.")
     if "<table" not in p.html:
         out.append("정리 표(<table>)가 없습니다.")
     if "자주 묻는 질문" not in p.html:
