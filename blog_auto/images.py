@@ -141,39 +141,46 @@ def fit(draw, text, fnt, width):
     return text + "…"
 
 
-def pick_rows(d, rows, f_lab, f_val, W, pad, limit=4):
-    """그림 폭에 잘리지 않고 들어가는 줄을 우선 고릅니다 (원래 순서 유지)."""
+def layout_rows(d, rows, f_lab, f_val, W, pad, limit=4):
+    """줄마다 칸 글자를 2줄까지 접어 넣고, 잘리지 않는 줄을 우선 고릅니다 (원래 순서 유지)."""
     if not rows:
-        return [], 0, 0
+        return [], 0, 0, 0
     ncol = max(len(r) for r in rows)
-    lab_w = min(max(d.textlength(r[0], font=f_lab) for r in rows) + 70, 330)
-    col_w = (W - pad * 2 - lab_w) / max(ncol - 1, 1)
 
-    def fits(r):
+    def widths(sample):
+        lab_w = min(max(d.textlength(r[0], font=f_lab) for r in sample) + 60, 300)
+        return lab_w, (W - pad * 2 - lab_w) / max(ncol - 1, 1)
+
+    def cells(r, lab_w, col_w):
         span = ncol - len(r) + 1
-        return d.textlength(r[0], font=f_lab) <= lab_w - 40 and all(
-            d.textlength(c, font=f_val) <= col_w * (span if j == len(r) - 2 else 1) - 20
-            for j, c in enumerate(r[1:]))
+        out = [wrap(d, r[0], f_lab, lab_w - 40, 2)]
+        for j, c in enumerate(r[1:]):
+            w = col_w * (span if j == len(r) - 2 else 1) - 24
+            out.append(wrap(d, c, f_val, w, 2))
+        return out
 
-    good = [r for r in rows if fits(r)]
+    lab_w, col_w = widths(rows)
+    whole = lambda r: not any(l.endswith("…") for c in cells(r, lab_w, col_w) for l in c)
+    good = [r for r in rows if whole(r)]
     pool = good if len(good) >= 2 else rows
     keep = sorted(sorted(pool, key=lambda r: sum(map(len, r)))[:limit], key=pool.index)
-    lab_w = min(max(d.textlength(r[0], font=f_lab) for r in keep) + 70, 330)
-    col_w = (W - pad * 2 - lab_w) / max(ncol - 1, 1)
-    return keep, lab_w, col_w
+    lab_w, col_w = widths(keep)
+    return [cells(r, lab_w, col_w) for r in keep], keep, lab_w, col_w
 
 
 def summary_card(title, head, rows, label, when):
-    W, pad = 1200, 64
+    W, pad = 1080, 56
     probe = ImageDraw.Draw(Image.new("RGB", (W, 10)))
-    f_head, f_lab = font("regular", 24), font("regular", 30)
+    f_head, f_lab = font("regular", 28), font("regular", 34)
     ncol = max((len(r) for r in rows), default=0)
-    f_val = font("bold", 34 if ncol <= 2 else 31)
-    f_title = font("bold", 50)
-    rows, lab_w, col_w = pick_rows(probe, rows, f_lab, f_val, W, pad)
-    title_lines = wrap(probe, title, f_title, W - pad * 2, 3 if not rows else 2)
+    f_val = font("bold", 40 if ncol <= 2 else 36)
+    f_title = font("bold", 56)
+    LH_T, LH_V = 74, 52
+    laid, rows, lab_w, col_w = layout_rows(probe, rows, f_lab, f_val, W, pad)
+    title_lines = wrap(probe, title, f_title, W - pad * 2, 3)
     show_head = bool(head and ncol >= 3 and rows)
-    H = 124 + 66 * len(title_lines) + (68 + 62 * len(rows) if rows else 0) + (44 if show_head else 0) + 100
+    row_h = [max(len(c) for c in cs) * LH_V + 22 for cs in laid]
+    H = 132 + LH_T * len(title_lines) + (60 + sum(row_h) if rows else 0) + (48 if show_head else 0) + 100
     H = max(H, 460)
 
     img = Image.new("RGB", (W, H))
@@ -182,35 +189,35 @@ def summary_card(title, head, rows, label, when):
         t = y / H
         d.line([(0, y), (W, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(BG_TOP, BG_BOTTOM)))
     # 분류 표시
-    f_chip = font("bold", 28)
+    f_chip = font("bold", 30)
     chip = f"  {label}  " if label else "  핵심 요약  "
     cw = d.textlength(chip, font=f_chip)
-    d.rounded_rectangle([pad, 48, pad + cw, 96], radius=24, fill=ACCENT)
-    d.text((pad, 72), chip, font=f_chip, fill=BG_TOP, anchor="lm")
+    d.rounded_rectangle([pad, 48, pad + cw, 98], radius=25, fill=ACCENT)
+    d.text((pad, 73), chip, font=f_chip, fill=BG_TOP, anchor="lm")
     # 제목
-    y = 124
+    y = 132
     for line in title_lines:
         d.text((pad, y), line, font=f_title, fill=WHITE)
-        y += 66
+        y += LH_T
     # 핵심 표
     if rows:
         y += 18
         d.line([(pad, y), (W - pad, y)], fill=SOFT, width=2)
-        y += 24
+        y += 30
         if show_head:
             for j, h in enumerate(head[1:ncol]):
-                d.text((pad + lab_w + col_w * j, y), fit(d, h, f_head, col_w - 20), font=f_head, fill=ACCENT)
-            y += 44
-        for r in rows:
-            d.ellipse([pad, y + 14, pad + 14, y + 28], fill=ACCENT)
-            d.text((pad + 30, y), fit(d, r[0], f_lab, lab_w - 40), font=f_lab, fill=SOFT)
-            span = ncol - len(r) + 1
-            for j, c in enumerate(r[1:]):
-                w = col_w * (span if j == len(r) - 2 else 1) - 20
-                d.text((pad + lab_w + col_w * j, y - 2), fit(d, c, f_val, w), font=f_val, fill=WHITE)
-            y += 62
+                d.text((pad + lab_w + col_w * j, y), fit(d, h, f_head, col_w - 24), font=f_head, fill=ACCENT)
+            y += 48
+        for cs, h in zip(laid, row_h):
+            d.ellipse([pad, y + 18, pad + 16, y + 34], fill=ACCENT)
+            for k, line in enumerate(cs[0]):
+                d.text((pad + 30, y + 4 + k * LH_V), line, font=f_lab, fill=SOFT)
+            for j, c in enumerate(cs[1:]):
+                for k, line in enumerate(c):
+                    d.text((pad + lab_w + col_w * j, y + k * LH_V), line, font=f_val, fill=WHITE)
+            y += h
     # 바닥글
-    f_foot = font("regular", 24)
+    f_foot = font("regular", 26)
     d.text((pad, H - 46), BLOG_NAME, font=f_foot, fill=SOFT, anchor="lm")
     d.text((W - pad, H - 46), f"{when} 기준", font=f_foot, fill=SOFT, anchor="rm")
     return img, rows
