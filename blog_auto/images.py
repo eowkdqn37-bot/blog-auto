@@ -248,20 +248,29 @@ LICENSE_NAMES = {"cc0": "CC0", "pdm": "퍼블릭 도메인", "by": "CC BY"}
 
 
 def openverse(query, used):
-    q = urllib.parse.urlencode({"q": query, "license": "cc0,pdm,by", "category": "photograph",
-                                "aspect_ratio": "wide", "size": "large", "mature": "false",
-                                "page_size": 20})
-    data = json.loads(_get(f"https://api.openverse.org/v1/images/?{q}"))
-    for p in data.get("results", []):
-        pid = f"openverse:{p['id']}"
-        if pid in used or (p.get("width") or 0) < 1000:
-            continue
-        lic = LICENSE_NAMES.get(p.get("license"), (p.get("license") or "").upper())
-        lic_link = f'<a href="{p["license_url"]}" target="_blank" rel="noopener">{lic}</a>' if p.get("license_url") else lic
-        who = htmllib.escape(p.get("creator") or "작가 미상")
-        src_page = p.get("foreign_landing_url") or p["url"]
-        return {"id": pid, "src": p["url"], "alt": p.get("title") or "",
-                "credit": f'사진: <a href="{src_page}" target="_blank" rel="noopener">{who}</a>, {lic_link}'}
+    words = query.split()
+    tries = [(query, True), (query, False)]
+    if len(words) > 2:
+        tries += [(" ".join(words[:2]), False), (" ".join(words[-2:]), False)]
+    for q_text, strict in tries:
+        params = {"q": q_text, "license": "cc0,pdm,by", "category": "photograph",
+                  "mature": "false", "page_size": 20}
+        if strict:
+            params.update(aspect_ratio="wide", size="large")
+        data = json.loads(_get("https://api.openverse.org/v1/images/?" + urllib.parse.urlencode(params)))
+        for p in data.get("results", []):
+            pid = f"openverse:{p['id']}"
+            w, h = p.get("width") or 0, p.get("height") or 0
+            if pid in used or w < 900 or (h and w / h < 1.2):
+                continue
+            lic = LICENSE_NAMES.get(p.get("license"), (p.get("license") or "").upper())
+            lic_link = (f'<a href="{p["license_url"]}" target="_blank" rel="noopener">{lic}</a>'
+                        if p.get("license_url") else lic)
+            who = htmllib.escape(p.get("creator") or "작가 미상")
+            src_page = p.get("foreign_landing_url") or p["url"]
+            return {"id": pid, "src": p["url"], "alt": p.get("title") or "",
+                    "credit": f'사진: <a href="{src_page}" target="_blank" rel="noopener">{who}</a>, {lic_link}'}
+        print(f"   Openverse '{q_text}'{' (넓은 사진)' if strict else ''}: 결과 {len(data.get('results', []))}개, 맞는 사진 없음")
     return None
 
 
