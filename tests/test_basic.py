@@ -73,3 +73,21 @@ def test_sync_import_export(work):
     assert not os.path.exists("posts/new_keywords.txt")
     sync.export(q)
     assert "새 지원금" in open("posts/queue.csv", encoding="utf-8").read()
+
+
+def test_images_card_and_insert(tmp_path, monkeypatch):
+    from blog_auto import images
+    monkeypatch.chdir(tmp_path)
+    os.makedirs("posts/ready")
+    text = make().replace("labels: 연금, 정부지원금", "labels: 연금\nimage_query: elderly couple")
+    text = text.replace("<table><tr><td>a</td></tr></table>",
+                        "<table><thead><tr><th>구분</th><th>금액</th></tr></thead><tbody>"
+                        "<tr><td>단독가구</td><td>349,700원</td></tr><tr><td>부부가구</td><td>559,520원</td></tr></tbody></table>")
+    open("posts/ready/a.html", "w", encoding="utf-8").write(text)
+    monkeypatch.setattr(images, "find_photo", lambda q: None)
+    assert images.process("posts/ready/a.html")
+    out = open("posts/ready/a.html", encoding="utf-8").read()
+    assert "images: card" in out and os.path.exists("posts/images/a/summary.png")
+    assert out.count("<img") == 1 and "단독가구 349,700원" in out
+    assert post_file.problems(post_file.parse(out)) == []
+    assert not images.process("posts/ready/a.html")  # 두 번 넣지 않음
