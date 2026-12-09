@@ -1,7 +1,10 @@
 name: 발행 대기 목록 갱신
 
-# posts/ready/ 에 글이 올라오면 posts/ready_list.txt 를 자동으로 다시 만듭니다.
-# (구글 Apps Script가 이 목록을 읽어 블로그에 발행합니다)
+# posts/ready/ 에 글이 올라오면
+#   1) 글마다 요약 그림 + 무료 참고 사진을 넣고 (blog_auto/images.py)
+#   2) posts/ready_list.txt 를 다시 만듭니다.
+# (구글 Apps Script가 이 목록을 읽어 블로그에 발행합니다. 목록에는 그림이 들어간 뒤에 올라갑니다)
+# 참고 사진을 더 좋은 품질로 받으려면 저장소 Settings > Secrets > Actions 에 PEXELS_API_KEY 를 넣으세요.
 on:
   push:
     branches: [main]
@@ -11,14 +14,36 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ready-list
+  cancel-in-progress: false
+
 jobs:
   list:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: |
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 한글 글꼴과 그림 도구 설치
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
+          pip install -q pillow
+      - name: 글에 그림 넣기
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python -m blog_auto.images --all
+      - name: 목록 만들고 올리기
+        run: |
           ls posts/ready | grep '\.html$' | sort > posts/ready_list.txt
           git config user.name "blog-auto bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add posts/ready_list.txt
-          git diff --cached --quiet || (git commit -m "발행 대기 목록 갱신" && git push)
+          git add posts/ready posts/images posts/ready_list.txt
+          git diff --cached --quiet && exit 0
+          git commit -m "글에 그림 넣기·발행 대기 목록 갱신"
+          for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
+          exit 1

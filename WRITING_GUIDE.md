@@ -22,10 +22,21 @@
 keyword: 시트의 키워드를 그대로
 title: 검색 키워드를 앞쪽에 넣은 35자 안팎 제목 (연도가 중요하면 연도 포함)
 labels: 연금, 정부지원금
+image_query: elderly couple walking park
+image_alt: 공원을 함께 걷는 노부부
 ---
 <p>첫 문단 ...</p>
 ...
 ```
+
+## 사진·그림 (자동)
+- 글에 `<img>`를 직접 넣지 마세요. push 하면 GitHub Actions(`blog_auto/images.py`)가 자동으로
+  1) 첫 소제목 앞에 **요약 카드**(제목 + 첫 번째 표의 핵심 숫자, 직접 그린 그림)를,
+  2) 세 번째 소제목 앞에 **참고 사진** 1장(Pexels 또는 Openverse의 무료 사진, 작가·출처 표기)을 넣습니다.
+- 그래서 머리말에 두 줄을 꼭 씁니다.
+  - `image_query:` 사진 검색어. **영어 2~4단어**, 글 주제가 보이는 평범한 장면 (예: `elderly couple walking park`, `home heating radiator winter`, `farmer vegetable field rural`). 브랜드·유명인·특정 장소 이름 금지. 다른 글과 같은 검색어를 피합니다.
+  - `image_alt:` 사진을 설명하는 한국어 한 줄 (예: `공원을 함께 걷는 노부부`).
+- 요약 카드가 보기 좋도록 **첫 번째 표**는 "항목 | 값" 형태로, 값은 짧은 숫자·기간 위주로 씁니다 (한 칸 20자 안팎).
 
 ## 글 규칙 (애드센스 승인과 검색 노출 기준)
 - HTML 태그는 `<h2> <h3> <p> <ul> <ol> <li> <table> <thead> <tbody> <tr> <th> <td> <strong> <em> <a>`만 사용. `<h1>`, `<script>`, `<style>`, `<iframe>` 금지.

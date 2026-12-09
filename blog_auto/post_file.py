@@ -61,6 +61,10 @@ def problems(p: Post) -> list[str]:
         out.append("맨 끝 '○년 ○월 ○일 기준 공개 자료를 바탕으로 작성했습니다' 문장이 없습니다.")
     if FORBIDDEN.search(p.html):
         out.append("script/style/iframe/h1 등 쓰면 안 되는 태그가 있습니다.")
+    for img in re.findall(r"<img\b[^>]*>", p.html):
+        if not re.search(r'alt="[^"]{5,}"', img):
+            out.append("사진(<img>)에 alt 설명이 없습니다.")
+            break
     if p.html.count("<h2") < 5:
         out.append("<h2> 소제목이 5개 이상 필요합니다.")
     if "<table" not in p.html:
