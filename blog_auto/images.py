@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import date
@@ -257,11 +258,16 @@ def openverse(query, used):
                   "mature": "false", "page_size": 20}
         if strict:
             params.update(aspect_ratio="wide", size="large")
+        time.sleep(3)  # 익명 사용 한도(403) 피하기
         data = json.loads(_get("https://api.openverse.org/v1/images/?" + urllib.parse.urlencode(params)))
         for p in data.get("results", []):
             pid = f"openverse:{p['id']}"
             w, h = p.get("width") or 0, p.get("height") or 0
             if pid in used or w < 900 or (h and w / h < 1.2):
+                continue
+            # 관계없는 사진을 막기: 검색어 단어가 제목·태그에 2개 이상 있어야 함
+            desc = " ".join([p.get("title") or ""] + [t.get("name", "") for t in p.get("tags") or []]).lower()
+            if sum(wd.lower().rstrip("s") in desc for wd in words) < min(2, len(words)):
                 continue
             lic = LICENSE_NAMES.get(p.get("license"), (p.get("license") or "").upper())
             lic_link = (f'<a href="{p["license_url"]}" target="_blank" rel="noopener">{lic}</a>'
@@ -313,6 +319,26 @@ def insert_before_h2(body, block, n):
     return body + block
 
 
+def set_status(text, body, status):
+    meta_text = re.sub(r"\nimages:.*", "", text.split("---")[1].rstrip()) + f"\nimages: {status}"
+    return join(meta_text, body)
+
+
+def add_photo(meta, body, out):
+    """참고 사진을 세 번째 소제목 앞에 넣습니다. 못 찾으면 None."""
+    query = meta.get("image_query", "")
+    photo = find_photo(query) if query else None
+    if not photo:
+        return None
+    photo_path = os.path.join(out, "photo.jpg")
+    photo["image"].save(photo_path, quality=82, optimize=True, progressive=True)
+    palt = meta.get("image_alt") or photo["alt"] or query
+    with open(USED_FILE, "a", encoding="utf-8") as f:
+        f.write(photo["id"] + "\n")
+    return insert_before_h2(body, figure(url_for(photo_path), palt, *photo["image"].size,
+                                         caption=photo["credit"]), 3)
+
+
 def process(path):
     text = open(path, encoding="utf-8").read()
     meta, body = split(text)
@@ -320,14 +346,22 @@ def process(path):
     if meta is None:
         print(f"✗ {name}: 머리말 형식 오류")
         return False
+    stem = os.path.splitext(name)[0]
+    out = os.path.join(IMG_DIR, stem)
+    if meta.get("images") == "card":  # 사진을 못 찾은 글: Pexels 키가 생기면 사진만 다시 시도
+        if not (os.environ.get("PEXELS_API_KEY") and meta.get("image_query")):
+            return False
+        new = add_photo(meta, body, out)
+        if new:
+            open(path, "w", encoding="utf-8").write(set_status(text, new, "card+photo"))
+            print(f"✓ {name}: 사진 추가")
+            return True
+        return False
     if meta.get("images"):
         return False
     if "notice" in name or meta.get("title", "").startswith("[공지]"):
-        meta_text = text.split("---")[1].rstrip() + "\nimages: none"
-        open(path, "w", encoding="utf-8").write(join(meta_text, body))
+        open(path, "w", encoding="utf-8").write(set_status(text, body, "none"))
         return False
-    stem = os.path.splitext(name)[0]
-    out = os.path.join(IMG_DIR, stem)
     os.makedirs(out, exist_ok=True)
     title = meta.get("title", "")
     head, rows = key_table(body)
@@ -343,21 +377,9 @@ def process(path):
     body = insert_before_h2(body, figure(url_for(card_path), alt, *card.size), 1)
 
     # 2. 참고 사진
-    status = "card"
-    query = meta.get("image_query", "")
-    photo = find_photo(query) if query else None
-    if photo:
-        photo_path = os.path.join(out, "photo.jpg")
-        photo["image"].save(photo_path, quality=82, optimize=True, progressive=True)
-        palt = meta.get("image_alt") or photo["alt"] or query
-        body = insert_before_h2(body, figure(url_for(photo_path), palt, *photo["image"].size,
-                                             caption=photo["credit"]), 3)
-        with open(USED_FILE, "a", encoding="utf-8") as f:
-            f.write(photo["id"] + "\n")
-        status = "card+photo"
-
-    meta_text = re.sub(r"\nimages:.*", "", text.split("---")[1].rstrip()) + f"\nimages: {status}"
-    open(path, "w", encoding="utf-8").write(join(meta_text, body))
+    with_photo = add_photo(meta, body, out)
+    status = "card+photo" if with_photo else "card"
+    open(path, "w", encoding="utf-8").write(set_status(text, with_photo or body, status))
     print(f"✓ {name}: {status}")
     return True
 
