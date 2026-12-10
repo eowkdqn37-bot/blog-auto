@@ -126,7 +126,7 @@ function normTitle_(s) {
  */
 function updateViews() {
   if (typeof AnalyticsData === 'undefined') {
-    Logger.log('조회수: appsscript.json 에 애널리틱스 서비스가 아직 없습니다. 안내 문서의 2단계를 해 주세요.');
+    Logger.log('조회수: appsscript.json 에 애널리틱스 서비스가 아직 없습니다. 안내 문서의 3단계를 해 주세요.');
     return;
   }
   var ss = SpreadsheetApp.openById(CONFIG.SHEET_ID);
