@@ -67,6 +67,10 @@ def problems(p: Post) -> list[str]:
         out.append("정리 표(<table>)가 없습니다.")
     if "자주 묻는 질문" not in p.html:
         out.append("'자주 묻는 질문' 섹션이 없습니다.")
+    else:
+        faq = p.html.split("자주 묻는 질문", 1)[1].split("<h2", 1)[0]
+        if faq.count("<h3") < 4:
+            out.append("'자주 묻는 질문'에 <h3> 질문이 4개 이상 필요합니다.")
     if "참고" not in p.html or "href=" not in p.html:
         out.append("참고한 공식 자료 링크가 없습니다.")
     return out

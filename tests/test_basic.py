@@ -10,7 +10,7 @@ from blog_auto import config, post_file, publish_ready, queue
 def make(title="2027년 기초연금 수급자격과 신청방법", keyword="2027년 기초연금 선정기준액과 수급자격", n=2600):
     body = "".join(f"<h2>소제목{i}</h2><p>내용</p>" for i in range(5))
     body += "<table><tr><td>a</td></tr></table><p>" + "가" * n + "</p>"
-    body += '<h2>자주 묻는 질문</h2><p>Q</p><h2>참고한 공식 자료</h2><ul><li><a href="https://www.bokjiro.go.kr">복지로</a></li></ul>'
+    body += '<h2>자주 묻는 질문</h2>' + '<h3>Q</h3><p>A</p>' * 4 + '<h2>참고한 공식 자료</h2><ul><li><a href="https://www.bokjiro.go.kr">복지로</a></li></ul>'
     body += "<p><em>이 글은 2026년 12월 08일 기준 공개 자료를 바탕으로 작성했습니다.</em></p>"
     return f"---\nkeyword: {keyword}\ntitle: {title}\nlabels: 연금, 정부지원금\n---\n{body}"
 
