@@ -22,13 +22,13 @@ def test_parse_and_check_ok():
 
 
 def test_check_catches_short_and_script():
-    p = post_file.parse(make(n=10).replace("<p>Q</p>", "<script>x</script>"))
+    p = post_file.parse(make(n=10).replace("<p>A</p>", "<script>x</script>"))
     errs = " ".join(post_file.problems(p))
     assert "짧습니다" in errs and "태그" in errs
 
 
 def test_check_catches_boilerplate():
-    p = post_file.parse(make(title="2027년 기초연금 총정리").replace("<p>Q</p>", "<p>안녕하세요, 이웃 여러분</p>"))
+    p = post_file.parse(make(title="2027년 기초연금 총정리").replace("<p>A</p>", "<p>안녕하세요, 이웃 여러분</p>"))
     errs = " ".join(post_file.problems(p))
     assert "총정리" in errs and "이웃 여러분" in errs
 
