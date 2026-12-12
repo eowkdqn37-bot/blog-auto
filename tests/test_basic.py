@@ -73,3 +73,15 @@ def test_sync_import_export(work):
     assert not os.path.exists("posts/new_keywords.txt")
     sync.export(q)
     assert "새 지원금" in open("posts/queue.csv", encoding="utf-8").read()
+
+
+def test_shop_rules():
+    base = make(title="부모님 안마의자 추천, 가격대별 3종 비교").replace("<p>내용</p>", "<p>비교</p>", 1)
+    assert post_file.problems(post_file.parse(base), shop=True) == []
+    linked = base.replace("<p>A</p>", '<p><a href="https://link.coupang.com/a/abc">보기</a></p>', 1)
+    errs = " ".join(post_file.problems(post_file.parse(linked), shop=True))
+    assert "수수료 안내" in errs
+    ok = linked.replace("---\n<h2>", "---\n<p>이 포스팅은 " + post_file.DISCLOSURE + ".</p><h2>", 1)
+    assert post_file.problems(post_file.parse(ok), shop=True) == []
+    hype = base.replace("<p>A</p>", "<p>무릎 통증 완치</p>", 1)
+    assert "완치" in " ".join(post_file.problems(post_file.parse(hype), shop=True))

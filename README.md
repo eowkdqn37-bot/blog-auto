@@ -26,6 +26,11 @@
 5. **권한 검토** → 계정 선택 → "Google에서 확인하지 않은 앱" → **고급** → **(안전하지 않음)으로 이동** → **허용**
 6. 아래 실행 로그에 "설정 완료"가 나오면 끝
 
+## 두 번째 블로그: 효도템 쇼핑 블로그 (쿠팡 파트너스)
+- 글 규칙: [SHOP_GUIDE.md](SHOP_GUIDE.md), 키워드: `posts/shop_queue.csv`, 쿠팡 링크 목록: `posts/shop_links.csv` (상품명|쿠팡링크)
+- 글은 `posts/shop/`에 올리고, Apps Script가 키워드 시트 **설정 탭 B3** 칸의 쇼핑 블로그 "이메일로 게시" 주소로 보내 `쇼핑글목록` 탭에 기록합니다. B3이 비어 있으면 쇼핑 글은 보내지 않고 기다립니다.
+- 제휴 링크가 있는 글은 첫 부분에 "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다" 문구가 필수입니다 (검사 도구가 확인).
+
 ## (선택) Blogger API 방식
 라벨까지 붙이고 싶거나 필수 페이지(소개·개인정보처리방침)를 자동으로 만들고 싶으면, 구글 클라우드에서 OAuth를 설정한 뒤 `.github/workflows/publish.yml`의 push 트리거를 켜고 `setup.yml`을 실행합니다 (필요한 GitHub Secrets: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, Variable `SHEET_ID`). 소개·개인정보처리방침 문구는 `blog_auto/pages.py`에 있어 Blogger **페이지 → 새 페이지**에 직접 붙여넣어도 됩니다.
 

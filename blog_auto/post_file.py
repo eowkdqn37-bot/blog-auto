@@ -16,6 +16,12 @@ from dataclasses import dataclass
 BOILERPLATE = ["이웃 여러분", "알아보겠습니다", "풍요로운 노후", "도움이 되셨길", "도움이 되셨으면",
                "댓글로 남겨", "총정리", "완벽 정리", "완벽정리", "당신도", "놓치면 손해", "서론", "본론"]
 
+# 쇼핑(효도템) 블로그: 제휴 링크가 있으면 맨 위에 꼭 넣어야 하는 문구 (공정위 추천·보증 심사지침)
+DISCLOSURE = "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다"
+AFFILIATE_LINK = re.compile(r"link\.coupang\.com|coupa\.ng", re.I)
+# 건강용품 글에서 쓰면 안 되는 과장 표현 (의료기기법·표시광고법)
+SHOP_EXAGGERATION = ["완치", "치료 효과", "치료됩니다", "100% 효과", "부작용 없", "최저가 보장", "무조건"]
+
 FORBIDDEN = re.compile(r"<\s*/?\s*(script|style|iframe|html|head|body|h1)\b[^>]*>", re.I)
 
 
@@ -45,7 +51,7 @@ def parse(text: str) -> Post:
                 [l.strip() for l in meta.get("labels", "").split(",") if l.strip()][:4], html)
 
 
-def problems(p: Post) -> list[str]:
+def problems(p: Post, shop: bool = False) -> list[str]:
     out = []
     if not p.keyword:
         out.append("keyword가 비어 있습니다.")
@@ -73,6 +79,14 @@ def problems(p: Post) -> list[str]:
             out.append("'자주 묻는 질문'에 <h3> 질문이 4개 이상 필요합니다.")
     if "참고" not in p.html or "href=" not in p.html:
         out.append("참고한 공식 자료 링크가 없습니다.")
+    if shop:
+        bad = [w for w in SHOP_EXAGGERATION if w in p.title or w in text]
+        if bad:
+            out.append("건강용품 과장 표현을 빼 주세요: " + ", ".join(bad))
+        if AFFILIATE_LINK.search(p.html) and DISCLOSURE not in text[:400]:
+            out.append("제휴 링크가 있으면 첫 부분에 수수료 안내 문구가 있어야 합니다: " + DISCLOSURE)
+        if "비교" not in text:
+            out.append("쇼핑 글에는 제품 비교(표)가 있어야 합니다.")
     return out
 
 
@@ -80,7 +94,8 @@ def main():
     bad = 0
     for path in sys.argv[1:]:
         try:
-            errs = problems(parse(open(path, encoding="utf-8").read()))
+            shop = "posts/shop/" in path.replace("\\", "/")
+            errs = problems(parse(open(path, encoding="utf-8").read()), shop=shop)
         except PostError as e:
             errs = [str(e)]
         print(("✗ " if errs else "✓ ") + path)
