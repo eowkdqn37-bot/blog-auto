@@ -3,6 +3,7 @@
  *
  * GitHub 저장소 posts/ready/ 에 새 글 파일이 올라오면, Blogger의 "이메일로 게시" 주소로
  * 보내 블로그에 발행하고, 키워드 시트에 결과를 적습니다. 구글 클라우드 설정이 필요 없습니다.
+ * posts/shop/ 의 글(효도템 쇼핑 블로그)은 설정 탭 B3 칸의 주소로 보내고 '쇼핑글목록' 탭에 적습니다.
  *
  * 처음 한 번: 위쪽 함수 목록에서 setup 을 고르고 ▶ 실행 → 권한 허용.
  */
@@ -14,6 +15,8 @@ const CONFIG = {
   SETTINGS_TAB: '설정',
   BLOG_FEED: 'https://eowkdqn37.blogspot.com/feeds/posts/default?alt=json&max-results=50',
   MAX_PER_RUN: 2,
+  SHOP_TAB: '쇼핑글목록',     // 쇼핑 블로그 글 기록 탭 (없으면 자동으로 만듦)
+  SHOP_ADDRESS_CELL: 'B3',   // 설정 탭: 쇼핑 블로그의 "이메일로 게시" 주소
 };
 
 function setup() {
@@ -32,17 +35,26 @@ function checkAndPublish() {
   }
   var props = PropertiesService.getScriptProperties();
   var sent = JSON.parse(props.getProperty('sent') || '[]');
-  var files = listReadyFiles_();
+  var files = listReadyFiles_('ready_list.txt', 'ready/');
+  var shopAddress = String(ss.getSheetByName(CONFIG.SETTINGS_TAB).getRange(CONFIG.SHOP_ADDRESS_CELL).getValue()).trim();
+  if (shopAddress.indexOf('@blogger.com') >= 0) {
+    files = files.concat(listReadyFiles_('shop_list.txt', 'shop/').map(function (f) { f.shop = true; return f; }));
+  }
   var count = 0;
   files.forEach(function (f) {
-    if (count >= CONFIG.MAX_PER_RUN || sent.indexOf(f.name) >= 0) return;
+    if (count >= CONFIG.MAX_PER_RUN || sent.indexOf(f.key) >= 0) return;
     var r = UrlFetchApp.fetch(f.download_url, { muteHttpExceptions: true });
     if (r.getResponseCode() !== 200) { Logger.log('글 파일 읽기 실패(' + r.getResponseCode() + '): ' + f.name); return; }
     var post = parsePost_(r.getContentText('UTF-8'));
-    if (!post) { Logger.log('형식 오류로 건너뜀: ' + f.name); sent.push(f.name); return; }
-    MailApp.sendEmail({ to: address, subject: post.title, htmlBody: post.html, name: 'blog-auto' });
-    markRow_(ss, post.keyword, ['완료', post.title, '확인중', now_(), '이메일 발행']);
-    sent.push(f.name);
+    if (!post) { Logger.log('형식 오류로 건너뜀: ' + f.name); sent.push(f.key); return; }
+    if (f.shop) {
+      MailApp.sendEmail({ to: shopAddress, subject: post.title, htmlBody: post.html, name: 'blog-auto' });
+      shopSheet_(ss).appendRow([post.keyword, post.title, now_(), f.name]);
+    } else {
+      MailApp.sendEmail({ to: address, subject: post.title, htmlBody: post.html, name: 'blog-auto' });
+      markRow_(ss, post.keyword, ['완료', post.title, '확인중', now_(), '이메일 발행']);
+    }
+    sent.push(f.key);
     count++;
     Logger.log('발행 요청: ' + post.title);
   });
@@ -51,16 +63,19 @@ function checkAndPublish() {
   fillUrls_(ss);
 }
 
-function listReadyFiles_() {
+function listReadyFiles_(listFile, folder) {
   // raw.githubusercontent.com (GitHub API는 구글 서버에서 자주 막혀서 사용하지 않음)
   var base = 'https://raw.githubusercontent.com/' + CONFIG.REPO + '/' + CONFIG.BRANCH + '/posts/';
-  var res = UrlFetchApp.fetch(base + 'ready_list.txt?t=' + Date.now(), { muteHttpExceptions: true });
-  if (res.getResponseCode() !== 200) { Logger.log('글 목록 읽기 실패: ' + res.getResponseCode()); return []; }
+  var res = UrlFetchApp.fetch(base + listFile + '?t=' + Date.now(), { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) { Logger.log('글 목록 읽기 실패(' + listFile + '): ' + res.getResponseCode()); return []; }
   return res.getContentText().split('\n')
     .map(function (s) { return s.trim(); })
     .filter(function (s) { return /\.html$/.test(s); })
     .sort()
-    .map(function (n) { return { name: n, download_url: base + 'ready/' + encodeURIComponent(n) }; });
+    .map(function (n) {
+      // 기존 글은 예전처럼 파일 이름만으로 기록 (이미 보낸 글을 다시 보내지 않도록)
+      return { name: n, key: folder === 'ready/' ? n : folder + n, download_url: base + folder + encodeURIComponent(n) };
+    });
 }
 
 function parsePost_(text) {
@@ -104,6 +119,15 @@ function fillUrls_(ss) {
   rows.forEach(function (r, i) {
     if (r[1] === '확인중' && links[String(r[0]).trim()]) sh.getRange(i + 2, 5).setValue(links[String(r[0]).trim()]);
   });
+}
+
+function shopSheet_(ss) {
+  var sh = ss.getSheetByName(CONFIG.SHOP_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(CONFIG.SHOP_TAB);
+    sh.appendRow(['키워드', '제목', '발행일', '파일']);
+  }
+  return sh;
 }
 
 function now_() {
