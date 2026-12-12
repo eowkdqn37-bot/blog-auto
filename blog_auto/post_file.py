@@ -77,12 +77,12 @@ def problems(p: Post, shop: bool = False) -> list[str]:
         out.append("script/style/iframe/h1 등 쓰면 안 되는 태그가 있습니다.")
     if p.html.count("<h2") < 5:
         out.append("<h2> 소제목이 5개 이상 필요합니다.")
-    if "<table" not in p.html:
+    if "<table" not in p.html and 'class="cmp-cards"' not in p.html:
         out.append("정리 표(<table>)가 없습니다.")
     if "자주 묻는 질문" not in p.html:
         out.append("'자주 묻는 질문' 섹션이 없습니다.")
     else:
-        faq = p.html.split("자주 묻는 질문", 1)[1].split("<h2", 1)[0]
+        faq = re.split(r"<h2[^>]*>\s*자주 묻는 질문", p.html, maxsplit=1)[-1].split("<h2", 1)[0]
         if faq.count("<h3") < 4:
             out.append("'자주 묻는 질문'에 <h3> 질문이 4개 이상 필요합니다.")
     if "참고" not in p.html or "href=" not in p.html:
