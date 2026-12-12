@@ -11,16 +11,34 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ready-list
+  cancel-in-progress: false
+
 jobs:
   list:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 쇼핑 글에 요약 그림·무료 사진 넣기
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
+          pip install -q pillow
+          python -m blog_auto.images --shop
       - run: |
           ls posts/ready | grep '\.html$' | sort > posts/ready_list.txt
           mkdir -p posts/shop
           (ls posts/shop | grep '\.html$' || true) | sort > posts/shop_list.txt
           git config user.name "blog-auto bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add posts/ready_list.txt posts/shop_list.txt
-          git diff --cached --quiet || (git commit -m "발행 대기 목록 갱신" && git push)
+          git add posts/ready_list.txt posts/shop_list.txt posts/shop posts/images
+          git diff --cached --quiet && exit 0
+          git commit -m "발행 대기 목록 갱신"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
