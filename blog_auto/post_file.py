@@ -22,6 +22,11 @@ AFFILIATE_LINK = re.compile(r"link\.coupang\.com|coupa\.ng", re.I)
 # 건강용품 글에서 쓰면 안 되는 과장 표현 (의료기기법·표시광고법)
 SHOP_EXAGGERATION = ["완치", "치료 효과", "치료됩니다", "100% 효과", "부작용 없", "최저가 보장", "무조건"]
 
+# 직접 사거나 써 본 것처럼 쓰는 거짓 후기 표현 (표시광고법·애드센스 정책, 두 블로그 공통)
+FAKE_REVIEW = ["제가 써보", "제가 써 보", "제가 직접", "직접 써보니", "직접 써 보니", "직접 사용해 보니",
+               "직접 사용해보니", "내돈내산", "구매해 보니", "구매해보니", "사서 써보니", "사서 써 보니",
+               "써 본 결과", "써본 결과", "사용해 본 결과", "사용해본 결과"]
+
 FORBIDDEN = re.compile(r"<\s*/?\s*(script|style|iframe|html|head|body|h1)\b[^>]*>", re.I)
 
 
@@ -65,6 +70,9 @@ def problems(p: Post, shop: bool = False) -> list[str]:
         out.append("판에 박힌 표현을 빼 주세요: " + ", ".join(found))
     if "기준 공개 자료를 바탕으로 작성" not in text:
         out.append("맨 끝 '○년 ○월 ○일 기준 공개 자료를 바탕으로 작성했습니다' 문장이 없습니다.")
+    fake = [w for w in FAKE_REVIEW if w in p.title or w in text]
+    if fake:
+        out.append("직접 사거나 써 본 것처럼 읽히는 거짓 후기 표현을 빼 주세요: " + ", ".join(fake))
     if FORBIDDEN.search(p.html):
         out.append("script/style/iframe/h1 등 쓰면 안 되는 태그가 있습니다.")
     if p.html.count("<h2") < 5:
