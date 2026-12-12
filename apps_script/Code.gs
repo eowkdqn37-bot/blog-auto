@@ -57,6 +57,22 @@ function checkAndPublish() {
   Logger.log('확인 완료: 대기 글 ' + files.length + '개, 이번에 보낸 글 ' + count + '개');
   fillUrls_(ss);
   fillShopUrls_(ss);
+  syncShopQueue_(ss);
+}
+
+// 쇼핑 키워드 목록(posts/shop_queue.csv)을 시트 '쇼핑키워드' 탭에 그대로 옮깁니다 (휴대폰에서 보기용, 매시간 갱신)
+function syncShopQueue_(ss) {
+  var url = 'https://raw.githubusercontent.com/' + CONFIG.REPO + '/' + CONFIG.BRANCH + '/posts/shop_queue.csv?t=' + Date.now();
+  var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) return;
+  var rows = Utilities.parseCsv(res.getContentText('UTF-8').replace(/\r/g, ''))
+    .filter(function (r) { return r.join('').trim() !== ''; });
+  if (rows.length < 2) return;
+  var width = rows[0].length;
+  rows = rows.map(function (r) { r = r.slice(0, width); while (r.length < width) r.push(''); return r; });
+  var sh = ss.getSheetByName('쇼핑키워드') || ss.insertSheet('쇼핑키워드');
+  sh.getRange(1, 1, Math.max(sh.getLastRow(), rows.length), width).clearContent();
+  sh.getRange(1, 1, rows.length, width).setValues(rows);
 }
 
 function fetchPost_(f) {
