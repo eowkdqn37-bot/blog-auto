@@ -24,13 +24,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 쇼핑 글에 요약 그림·무료 사진 넣기
+      - name: 쇼핑 글에 요약 그림·무료 사진 넣고 휴대폰용으로 꾸미기
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
           pip install -q pillow
           python -m blog_auto.images --shop
+          python -m blog_auto.style --shop
       - run: |
           ls posts/ready | grep '\.html$' | sort > posts/ready_list.txt
           mkdir -p posts/shop

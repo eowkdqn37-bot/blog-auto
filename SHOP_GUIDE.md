@@ -20,7 +20,7 @@
 3. **제휴 링크**: `posts/shop_links.csv`(열: 상품명|쿠팡링크)에 그 제품의 링크가 있을 때만 넣습니다. 링크를 직접 만들거나 지어내지 않습니다. 링크가 하나라도 있으면 첫 문단 바로 위에 아래 문구를 넣습니다.
    `<p><em>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</em></p>`
    링크 형식: `<a href="https://link.coupang.com/a/..." target="_blank" rel="noopener sponsored">쿠팡에서 가격 보기</a>` (글 하나에 링크 6개 이하).
-4. **글쓰기**: `posts/shop/YYYY-MM-DD-짧은영문슬러그.html`. 머리말 형식은 WRITING_GUIDE.md와 같습니다 (keyword, title, labels). 여기에 `image_query:`(무료 사진 검색용 영어 2~3단어, 예: `blood pressure monitor`)와 `image_alt:`(한국어 사진 설명)를 꼭 넣습니다. 올리면 GitHub Actions가 첫 번째 표로 요약 그림을, image_query로 무료 사진을 찾아 넣습니다(`images:` 줄은 직접 쓰지 않음). 파일 이름이 `000N-notice-`로 시작하는 공지 글은 그림 없이 맨 먼저 발행됩니다.
+4. **글쓰기**: `posts/shop/YYYY-MM-DD-짧은영문슬러그.html`. 머리말 형식은 WRITING_GUIDE.md와 같습니다 (keyword, title, labels). 여기에 `image_query:`(무료 사진 검색용 영어 2~3단어, 예: `blood pressure monitor`)와 `image_alt:`(한국어 사진 설명)를 꼭 넣습니다. 올리면 GitHub Actions가 첫 번째 표로 요약 그림을, image_query로 무료 사진을 찾아 넣습니다(`images:` 줄은 직접 쓰지 않음). 그다음 `blog_auto/style.py`가 휴대폰용 꾸밈(한눈에 결론 상자, 목차, 소제목 색, 넓은 표는 카드, 자주 묻는 질문 Q/A 상자)을 자동으로 넣으니, 글에는 style 속성을 직접 쓰지 말고 기본 태그(`<p> <h2> <h3> <ul> <table>`)만 씁니다(`styled:` 줄도 직접 쓰지 않음). 파일 이름이 `000N-notice-`로 시작하는 공지 글은 그림 없이 맨 먼저 발행됩니다.
 5. **검사**: `python -m blog_auto.post_file posts/shop/<새 파일>` 이 ✓ 가 될 때까지 고칩니다.
 6. **기록·올리기**: `posts/shop_queue.csv` 그 줄을 `작성완료`·제목·발행일로 바꾸고, 새 글과 csv만 커밋해 `main`에 push (메시지: `쇼핑 글 추가: <제목>`). Apps Script가 시트 설정 탭 B3의 쇼핑 블로그 주소로 보내고 `쇼핑글목록` 탭에 기록합니다.
 
