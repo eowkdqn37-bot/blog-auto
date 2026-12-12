@@ -33,6 +33,12 @@ def test_check_catches_boilerplate():
     assert "총정리" in errs and "이웃 여러분" in errs
 
 
+def test_check_catches_fake_review():
+    p = post_file.parse(make().replace("<p>A</p>", "<p>제가 써보니 좋았어요. 내돈내산입니다.</p>", 1))
+    errs = " ".join(post_file.problems(p, shop=True))
+    assert "거짓 후기" in errs
+
+
 @pytest.fixture
 def work(monkeypatch):
     d = tempfile.mkdtemp()
