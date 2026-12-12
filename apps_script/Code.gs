@@ -17,6 +17,9 @@ const CONFIG = {
   MAX_PER_RUN: 2,
   SHOP_TAB: '쇼핑글목록',     // 쇼핑 블로그 글 기록 탭 (없으면 자동으로 만듦)
   SHOP_ADDRESS_CELL: 'B3',   // 설정 탭: 쇼핑 블로그의 "이메일로 게시" 주소
+  SHOP_FEED: 'https://saenghwal-hyodo.blogspot.com/feeds/posts/default?alt=json&max-results=50',
+  SHOP_MAX_PER_RUN: 3,
+  RESEND: '다시보내기',       // 쇼핑글목록 E칸에 이 말을 적으면 그 글을 한 번 더 보냄
 };
 
 function setup() {
@@ -37,30 +40,78 @@ function checkAndPublish() {
   var sent = JSON.parse(props.getProperty('sent') || '[]');
   var files = listReadyFiles_('ready_list.txt', 'ready/');
   var shopAddress = String(ss.getSheetByName(CONFIG.SETTINGS_TAB).getRange(CONFIG.SHOP_ADDRESS_CELL).getValue()).trim();
-  if (shopAddress.indexOf('@blogger.com') >= 0) {
-    files = files.concat(listReadyFiles_('shop_list.txt', 'shop/').map(function (f) { f.shop = true; return f; }));
-  }
   var count = 0;
   files.forEach(function (f) {
     if (count >= CONFIG.MAX_PER_RUN || sent.indexOf(f.key) >= 0) return;
-    var r = UrlFetchApp.fetch(f.download_url, { muteHttpExceptions: true });
-    if (r.getResponseCode() !== 200) { Logger.log('글 파일 읽기 실패(' + r.getResponseCode() + '): ' + f.name); return; }
-    var post = parsePost_(r.getContentText('UTF-8'));
-    if (!post) { Logger.log('형식 오류로 건너뜀: ' + f.name); sent.push(f.key); return; }
-    if (f.shop) {
-      MailApp.sendEmail({ to: shopAddress, subject: post.title, htmlBody: post.html, name: 'blog-auto' });
-      shopSheet_(ss).appendRow([post.keyword, post.title, now_(), f.name]);
-    } else {
-      MailApp.sendEmail({ to: address, subject: post.title, htmlBody: post.html, name: 'blog-auto' });
-      markRow_(ss, post.keyword, ['완료', post.title, '확인중', now_(), '이메일 발행']);
-    }
+    var post = fetchPost_(f);
+    if (post === false) return;
+    if (!post) { sent.push(f.key); return; }
+    MailApp.sendEmail({ to: address, subject: post.title, htmlBody: post.html, name: 'blog-auto' });
+    markRow_(ss, post.keyword, ['완료', post.title, '확인중', now_(), '이메일 발행']);
     sent.push(f.key);
     count++;
     Logger.log('발행 요청: ' + post.title);
   });
+  if (shopAddress.indexOf('@blogger.com') >= 0) count += publishShop_(ss, shopAddress);
   props.setProperty('sent', JSON.stringify(sent.slice(-300)));
   Logger.log('확인 완료: 대기 글 ' + files.length + '개, 이번에 보낸 글 ' + count + '개');
   fillUrls_(ss);
+  fillShopUrls_(ss);
+}
+
+function fetchPost_(f) {
+  var r = UrlFetchApp.fetch(f.download_url, { muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) { Logger.log('글 파일 읽기 실패(' + r.getResponseCode() + '): ' + f.name); return false; }
+  var post = parsePost_(r.getContentText('UTF-8'));
+  if (!post) Logger.log('형식 오류로 건너뜀: ' + f.name);
+  return post;
+}
+
+// 쇼핑 블로그: 보낸 기록은 '쇼핑글목록' 탭 하나로만 관리 (두 예약 작업이 같은 글을 두 번 보내지 않도록)
+// 탭 칸: 키워드 | 제목 | 보낸 시각 | 파일 | 글주소(확인중 → 블로그 주소, '다시보내기'면 한 번 더 보냄)
+function publishShop_(ss, shopAddress) {
+  var sh = shopSheet_(ss);
+  var rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues() : [];
+  var done = {}, resendRow = {};
+  rows.forEach(function (r, i) {
+    var name = String(r[3]).trim();
+    if (!name) return;
+    if (String(r[4]).trim() === CONFIG.RESEND) { if (!done[name]) resendRow[name] = i + 2; }
+    else { done[name] = true; delete resendRow[name]; }
+  });
+  var files = listReadyFiles_('shop_list.txt', 'shop/');
+  var count = 0;
+  files.forEach(function (f) {
+    if (count >= CONFIG.SHOP_MAX_PER_RUN || done[f.name]) return;
+    var post = fetchPost_(f);
+    if (!post) return;
+    MailApp.sendEmail({ to: shopAddress, subject: post.title, htmlBody: post.html, name: 'blog-auto' });
+    var row = [post.keyword, post.title, now_(), f.name, '확인중'];
+    if (resendRow[f.name]) sh.getRange(resendRow[f.name], 1, 1, 5).setValues([row]);
+    else sh.appendRow(row);
+    done[f.name] = true;
+    count++;
+    Logger.log('쇼핑 블로그 발행 요청: ' + post.title);
+  });
+  Logger.log('쇼핑 글 확인: 목록 ' + files.length + '개, 이번에 보낸 글 ' + count + '개');
+  return count;
+}
+
+function fillShopUrls_(ss) {
+  var sh = ss.getSheetByName(CONFIG.SHOP_TAB);
+  if (!sh || sh.getLastRow() < 2) return;
+  var rows = sh.getRange(2, 2, sh.getLastRow() - 1, 4).getValues();
+  if (!rows.some(function (r) { return r[3] === '확인중'; })) return;
+  var res = UrlFetchApp.fetch(CONFIG.SHOP_FEED + '&t=' + Date.now(), { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) return;
+  var links = {};
+  (JSON.parse(res.getContentText()).feed.entry || []).forEach(function (e) {
+    var alt = (e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0];
+    if (alt) links[e.title.$t.trim()] = alt.href;
+  });
+  rows.forEach(function (r, i) {
+    if (r[3] === '확인중' && links[String(r[0]).trim()]) sh.getRange(i + 2, 5).setValue(links[String(r[0]).trim()]);
+  });
 }
 
 function listReadyFiles_(listFile, folder) {
@@ -125,7 +176,7 @@ function shopSheet_(ss) {
   var sh = ss.getSheetByName(CONFIG.SHOP_TAB);
   if (!sh) {
     sh = ss.insertSheet(CONFIG.SHOP_TAB);
-    sh.appendRow(['키워드', '제목', '발행일', '파일']);
+    sh.appendRow(['키워드', '제목', '보낸 시각', '파일', '글주소']);
   }
   return sh;
 }
