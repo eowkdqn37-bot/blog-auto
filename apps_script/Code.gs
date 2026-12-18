@@ -20,6 +20,14 @@ const CONFIG = {
   SHOP_FEED: 'https://saenghwal-hyodo.blogspot.com/feeds/posts/default?alt=json&max-results=50',
   SHOP_MAX_PER_RUN: 3,
   RESEND: '다시보내기',       // 쇼핑글목록 E칸에 이 말을 적으면 그 글을 한 번 더 보냄
+  // 조회수 (구글 애널리틱스): 블로그 주소 → 시트에 보일 이름
+  BLOGS: [
+    { host: 'eowkdqn37.blogspot.com', name: '5060 블로그' },
+    { host: 'saenghwal-hyodo.blogspot.com', name: '쇼핑 블로그' },
+  ],
+  DAILY_TAB: '날짜별조회수',
+  VIEWS_TAB: '조회수',
+  DAILY_DAYS: 60,
 };
 
 function setup() {
@@ -58,6 +66,7 @@ function checkAndPublish() {
   fillUrls_(ss);
   fillShopUrls_(ss);
   syncShopQueue_(ss);
+  try { updateViews(); } catch (e) { Logger.log('조회수 갱신 실패: ' + e); }
 }
 
 // 쇼핑 키워드 목록(posts/shop_queue.csv)을 시트 '쇼핑키워드' 탭에 그대로 옮깁니다 (휴대폰에서 보기용, 매시간 갱신)
@@ -195,6 +204,151 @@ function shopSheet_(ss) {
     sh.appendRow(['키워드', '제목', '보낸 시각', '파일', '글주소']);
   }
   return sh;
+}
+
+/* ───────── 조회수 (구글 애널리틱스) ───────── */
+
+/**
+ * 구글 애널리틱스에서 두 블로그의 조회수를 가져와
+ *  - '날짜별조회수' 탭: 날짜 | 5060 블로그 | 쇼핑 블로그 | 합계 (최근 60일, 최신 날짜가 위)
+ *  - '조회수' 탭: 블로그 | 제목 | 글주소 | 누적 | 최근 7일 (글별, 많이 본 순)
+ * checkAndPublish 가 1시간마다 함께 실행합니다. 직접 ▶ updateViews 를 실행해도 됩니다.
+ * 처음 한 번: Apps Script 편집기 왼쪽 '서비스 +'에서 Google Analytics Data API 와
+ * Google Analytics Admin API 를 추가해야 합니다.
+ */
+function updateViews() {
+  if (typeof AnalyticsData === 'undefined' || typeof AnalyticsAdmin === 'undefined') {
+    Logger.log('조회수: 서비스가 아직 없습니다. 편집기 왼쪽 서비스 + 에서 Google Analytics Data API, Google Analytics Admin API 를 추가해 주세요.');
+    return;
+  }
+  var ss = SpreadsheetApp.openById(CONFIG.SHEET_ID);
+  var props = gaProperties_();
+  if (!props.length) {
+    Logger.log('조회수: 이 구글 계정에서 블로그 주소가 등록된 애널리틱스 속성을 찾지 못했습니다.');
+    return;
+  }
+  var daily = {}, total = {}, week = {};
+  props.forEach(function (property) {
+    report_(property, ['date', 'hostName'], CONFIG.DAILY_DAYS + 'daysAgo').forEach(function (r) {
+      var name = blogName_(r[1]);
+      if (!name) return;
+      var d = r[0].slice(0, 4) + '-' + r[0].slice(4, 6) + '-' + r[0].slice(6, 8);
+      daily[d] = daily[d] || {};
+      daily[d][name] = (daily[d][name] || 0) + r[2];
+    });
+    [[total, '2015-08-14'], [week, '7daysAgo']].forEach(function (pair) {
+      report_(property, ['hostName', 'pagePath'], pair[1]).forEach(function (r) {
+        var path = pathOf_(r[1]);
+        if (!blogName_(r[0]) || !path) return;
+        var key = hostOf_(r[0]) + path;
+        pair[0][key] = (pair[0][key] || 0) + r[2];
+      });
+    });
+  });
+  var stamp = now_();
+
+  // 1) 날짜별조회수 탭
+  var names = CONFIG.BLOGS.map(function (b) { return b.name; });
+  var rows = [];
+  for (var i = 0; i <= CONFIG.DAILY_DAYS; i++) {
+    var d = Utilities.formatDate(new Date(Date.now() - i * 86400000), 'Asia/Seoul', 'yyyy-MM-dd');
+    var v = names.map(function (n) { return (daily[d] && daily[d][n]) || 0; });
+    rows.push([d].concat(v, [v.reduce(function (a, b) { return a + b; }, 0)]));
+  }
+  var ds = ss.getSheetByName(CONFIG.DAILY_TAB) || ss.insertSheet(CONFIG.DAILY_TAB);
+  ds.clearContents();
+  ds.getRange(1, 1, 1, names.length + 2).setValues([['날짜'].concat(names, ['합계'])]);
+  ds.getRange(2, 1, rows.length, rows[0].length).setValues(rows);
+  ds.getRange(rows.length + 3, 1).setValue('갱신: ' + stamp + ' (애널리틱스 연결 전 날짜는 0으로 보여요. 오늘 숫자는 몇 시간 늦게 반영돼요)');
+
+  // 2) 조회수 탭: 글별
+  var list = [];
+  CONFIG.BLOGS.forEach(function (b) {
+    feedPosts_('https://' + b.host + '/feeds/posts/default?alt=json&max-results=150').forEach(function (p) {
+      var key = b.host + pathOf_(p.url);
+      list.push([b.name, p.title, p.url, p.date, total[key] || 0, week[key] || 0]);
+    });
+  });
+  list.sort(function (a, b) { return b[5] - a[5] || b[4] - a[4]; });
+  var vs = ss.getSheetByName(CONFIG.VIEWS_TAB) || ss.insertSheet(CONFIG.VIEWS_TAB);
+  vs.clearContents();
+  vs.getRange(1, 1, 1, 6).setValues([['블로그', '제목', '글주소', '발행일', '조회수(누적)', '최근 7일']]);
+  if (list.length) vs.getRange(2, 1, list.length, 6).setValues(list);
+  vs.getRange(list.length + 3, 1).setValue('갱신: ' + stamp);
+  Logger.log('조회수 갱신 완료: 속성 ' + props.length + '개, 글 ' + list.length + '개');
+}
+
+/** 블로그 주소가 등록된 애널리틱스 속성들 (설정 탭 B2에 숫자 속성 ID를 넣으면 그것만 씀) */
+function gaProperties_() {
+  var ss = SpreadsheetApp.openById(CONFIG.SHEET_ID);
+  var manual = String(ss.getSheetByName(CONFIG.SETTINGS_TAB).getRange('B2').getValue()).replace(/\D/g, '');
+  if (manual) return ['properties/' + manual];
+  var store = PropertiesService.getScriptProperties();
+  var saved = JSON.parse(store.getProperty('gaProperties') || '{}');
+  if (saved.list && saved.list.length && Date.now() - saved.at < 86400000) return saved.list;  // 하루에 한 번만 다시 찾기
+  var found = [], page = null;
+  do {
+    var res = AnalyticsAdmin.AccountSummaries.list({ pageSize: 200, pageToken: page || undefined });
+    (res.accountSummaries || []).forEach(function (a) {
+      (a.propertySummaries || []).forEach(function (p) {
+        var streams = AnalyticsAdmin.Properties.DataStreams.list(p.property).dataStreams || [];
+        streams.forEach(function (s) {
+          var uri = s.webStreamData ? String(s.webStreamData.defaultUri) : '';
+          if (blogName_(hostOf_(uri)) && found.indexOf(p.property) < 0) found.push(p.property);
+        });
+      });
+    });
+    page = res.nextPageToken;
+  } while (page);
+  if (found.length) store.setProperty('gaProperties', JSON.stringify({ list: found, at: Date.now() }));
+  return found;
+}
+
+/** [[차원1, 차원2, 조회수], ...] */
+function report_(property, dims, startDate) {
+  var out = [], offset = 0;
+  while (true) {
+    var res = AnalyticsData.Properties.runReport({
+      dateRanges: [{ startDate: startDate, endDate: 'today' }],
+      dimensions: dims.map(function (d) { return { name: d }; }),
+      metrics: [{ name: 'screenPageViews' }],
+      limit: 10000,
+      offset: offset,
+    }, property);
+    var rs = res.rows || [];
+    rs.forEach(function (r) {
+      out.push(r.dimensionValues.map(function (v) { return v.value; }).concat([Number(r.metricValues[0].value)]));
+    });
+    offset += rs.length;
+    if (!rs.length || offset >= (res.rowCount || 0)) break;
+  }
+  return out;
+}
+
+function hostOf_(s) {
+  var m = String(s || '').toLowerCase().match(/^(?:https?:\/\/)?([^\/?#]+)/);
+  return m ? m[1].replace(/^www\./, '').replace(/^m\./, '') : '';
+}
+
+function blogName_(host) {
+  var h = hostOf_(host);
+  var b = CONFIG.BLOGS.filter(function (x) { return x.host === h; })[0];
+  return b ? b.name : '';
+}
+
+/** 주소에서 '/2026/12/글.html' 부분만 (모바일 ?m=1 등은 무시) */
+function pathOf_(url) {
+  var m = String(url || '').match(/(\/\d{4}\/\d{2}\/[^?#\s]+\.html)/);
+  return m ? m[1] : '';
+}
+
+function feedPosts_(feedUrl) {
+  var res = UrlFetchApp.fetch(feedUrl + '&t=' + Date.now(), { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) return [];
+  return (JSON.parse(res.getContentText()).feed.entry || []).map(function (e) {
+    var alt = (e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0];
+    return { title: e.title.$t.trim(), url: alt ? alt.href : '', date: String(e.published.$t).slice(0, 10) };
+  }).filter(function (p) { return p.url; });
 }
 
 function now_() {
