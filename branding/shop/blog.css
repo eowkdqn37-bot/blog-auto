@@ -1,0 +1,29 @@
+/* 생필품과 효도템 연구소 — 테마 > 맞춤설정 > 고급 > CSS 추가 에 통째로 붙여 넣기 */
+body{font-size:17px}
+.bg-photo,.bg-photo-overlay{display:none!important}
+.bg-photo-container{background:linear-gradient(180deg,#164236,#1f6b50)!important}
+.centered-top-container .header-widget img{width:100%;height:auto;border-radius:12px}
+/* 메뉴(페이지 목록) */
+#header .PageList ul,.centered-top .PageList ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 0 14px;margin:0}
+#header .PageList li,.centered-top .PageList li{list-style:none;margin:0!important;padding:0!important}
+#header .PageList li a,.centered-top .PageList li a{display:inline-block;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff!important;font-weight:700;font-size:15px;opacity:1!important;text-decoration:none}
+#header .PageList li a:hover,#header .PageList li.selected a{background:#ff9a3c;color:#164236!important}
+/* 글 제목 */
+.post-title,.post-title a{color:#164236!important;font-weight:800;line-height:1.4}
+/* 본문 */
+.post-body{font-size:17px;line-height:1.9;color:#222}
+.post-body p{margin:0 0 16px}
+.post-body h2:not([style]){font-size:22px;color:#164236;border-left:6px solid #ff9a3c;background:#f1f8f4;padding:10px 14px;border-radius:0 8px 8px 0;margin:40px 0 16px;line-height:1.45}
+.post-body h3:not([style]){font-size:19px;color:#1f6b50;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px dashed #dfe9e3}
+.post-body a{color:#1f6b50;font-weight:600}
+.post-body strong{color:#164236}
+.post-body ul,.post-body ol{padding-left:24px;margin:0 0 18px}
+.post-body li{margin-bottom:8px}
+.post-body table:not([style]){width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px;line-height:1.6;display:block;overflow-x:auto}
+.post-body th:not([style]){background:#164236;color:#fff;padding:10px 8px;text-align:left;white-space:nowrap}
+.post-body td:not([style]){padding:10px 8px;border-bottom:1px solid #dfe9e3;vertical-align:top}
+.post-body tr:nth-child(even) td:not([style]){background:#f7fbf9}
+.post-body blockquote:not([style]){margin:0 0 18px;padding:12px 16px;background:#fff7ec;border-left:5px solid #ff9a3c;border-radius:0 8px 8px 0}
+.post-body img{max-width:100%;height:auto;border-radius:10px}
+/* 사이드바 */
+.sidebar-container .widget h3.title{color:#164236;border-bottom:3px solid #ff9a3c;padding-bottom:6px}
