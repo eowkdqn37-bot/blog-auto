@@ -1,0 +1,92 @@
+<!-- 메인화면 매거진 꾸미기 (레이아웃 > 글 위쪽 '가젯 추가' > HTML/자바스크립트 에 통째로 붙여 넣기) -->
+<div id="mz-home"></div>
+<style>
+#mz-home{display:none;--c:#164236;--c2:#24785a;--a:#ff9a3c;--soft:#eef7f2;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;color:#1d2433;margin:0 0 24px}
+#mz-home.on{display:block}
+#mz-home *{box-sizing:border-box}
+#mz-home a{text-decoration:none;color:inherit}
+.mz-hero{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;border-radius:18px;padding:26px 22px;position:relative;overflow:hidden}
+.mz-hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:3px solid rgba(255,255,255,.15)}
+.mz-hero small{display:inline-block;background:var(--a);color:var(--c);font-weight:800;font-size:13px;padding:4px 10px;border-radius:99px}
+.mz-hero h2{font-size:26px;line-height:1.3;margin:12px 0 6px;font-weight:900;color:#fff}
+.mz-hero p{margin:0;opacity:.85;font-size:15px;line-height:1.6}
+.mz-search{display:flex;margin-top:16px;background:#fff;border-radius:12px;overflow:hidden}
+.mz-search input{flex:1;border:0;padding:13px 14px;font-size:16px;outline:0;min-width:0}
+.mz-search button{border:0;background:var(--a);color:var(--c);font-weight:800;padding:0 18px;font-size:15px;cursor:pointer}
+.mz-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0 8px}
+.mz-cat{background:#fff;border:1px solid #e6e9f0;border-radius:14px;padding:14px;display:block;transition:.15s}
+.mz-cat:hover{border-color:var(--a);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.mz-cat b{display:block;font-size:16px;color:var(--c)}
+.mz-cat span{font-size:13px;color:#6b7385;line-height:1.5;display:block;margin-top:2px}
+.mz-cat i{display:block;width:30px;height:4px;border-radius:2px;background:var(--a);margin-bottom:10px}
+.mz-h{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px;border-bottom:2px solid var(--c);padding-bottom:8px}
+.mz-h h3{margin:0;font-size:20px;color:var(--c);font-weight:900}
+.mz-h a{font-size:14px;color:#6b7385;font-weight:700}
+.mz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.mz-card{background:#fff;border:1px solid #e6e9f0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.mz-card:hover{box-shadow:0 8px 20px rgba(0,0,0,.08);transform:translateY(-2px)}
+.mz-th{aspect-ratio:16/9;background:linear-gradient(135deg,var(--c),var(--c2));background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end;padding:12px}
+.mz-th em{font-style:normal;color:#fff;font-weight:800;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.mz-th.img em{display:none}
+.mz-tag{position:absolute;left:10px;top:10px;background:var(--a);color:var(--c);font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px}
+.mz-body{padding:12px 14px 14px}
+.mz-body b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;line-height:1.45;color:#1d2433}
+.mz-body p{margin:6px 0 0;font-size:13.5px;color:#6b7385;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mz-body time{display:block;margin-top:8px;font-size:12px;color:#9aa1b0}
+.mz-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.mz-box{background:#fff;border:1px solid #e6e9f0;border-radius:14px;padding:4px 16px 10px}
+.mz-box .mz-h{margin:12px 0 6px;border-bottom-width:1px}
+.mz-box .mz-h h3{font-size:17px}
+.mz-li{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed #e6e9f0;align-items:flex-start}
+.mz-li:last-child{border:0}
+.mz-li s{text-decoration:none;flex:none;width:24px;height:24px;border-radius:6px;background:var(--soft);color:var(--c);font-weight:900;font-size:13px;display:grid;place-items:center}
+.mz-li span{font-size:15px;line-height:1.5}
+.mz-li:hover span{color:var(--c2);text-decoration:underline}
+.mz-more{display:block;text-align:center;margin:22px 0 0;padding:14px;border-radius:12px;background:var(--c);color:#fff!important;font-weight:800}
+.mz-empty{color:#9aa1b0;font-size:14px;padding:10px 0}
+@media(max-width:600px){.mz-hero h2{font-size:22px}.mz-grid{grid-template-columns:1fr 1fr;gap:10px}.mz-body b{font-size:14.5px}.mz-body p{display:none}.mz-th em{font-size:13px}}
+</style>
+<script>
+(function(){
+var CFG={"badge": "가격으로 비교하는 살림 연구소", "title": "부모님 선물부터 생필품까지, 단위 가격으로 비교", "desc": "1롤당·1ml당·1시간당 가격과 공공 시험 결과로 고르기 쉽게 정리합니다.", "ph": "예: 핫팩, 화장지, 효도 선물", "latest": 8, "hidePosts": true, "cats": [{"name": "효도템·건강", "tok": "효도템건강", "sub": "부모님 건강·생활 도우미", "find": "label:효도템건강|효도템건강|부모님"}, {"name": "생활 생필품", "tok": "생활생필품", "sub": "화장지·세제·보습 단위가격", "find": "label:생활생필품|생활생필품|가격 비교"}, {"name": "계절템", "tok": "계절템모음", "sub": "겨울 난방·선물·시즌 용품", "find": "label:계절템모음|계절템모음|크리스마스|겨울"}]};
+var path=location.pathname, home=(path==='/'||path==='')&&!/[?&](q|updated-max|updated-min)=/.test(location.search);
+var root=document.getElementById('mz-home');
+var w=root.closest('.widget'); 
+if(!home){ if(w) w.style.display='none'; return; }
+root.className='on';
+if(w){var t=w.querySelector('h3.title,h2.title'); if(t) t.style.display='none';}
+var blog=document.querySelector('.Blog'); if(blog&&CFG.hidePosts) blog.style.display='none';
+var e=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var q=function(tok){return '/search?q='+encodeURIComponent('label:'+tok+'|'+tok)};
+var feed=function(params){return fetch('/feeds/posts/default?alt=json&'+params).then(function(r){return r.json()}).then(function(j){return j.feed.entry||[]}).catch(function(){return[]})};
+var info=function(en){
+  var link=(en.link.filter(function(l){return l.rel==='alternate'})[0]||{}).href||'#';
+  var html=(en.content||en.summary||{}).$t||'';
+  var img=en.media$thumbnail?en.media$thumbnail.url.replace(/\/s\d+(-c)?\//,'/w480-h270-c/').replace(/=s\d+(-c)?$/,'=w480-h270-c'):'';
+  if(!img){var m=html.match(/<img[^>]+src=["']([^"']+)["']/i); if(m) img=m[1];}
+  var txt=html.replace(/<style[\s\S]*?<\/style>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  var cat=''; CFG.cats.forEach(function(c){ if(!cat && html.indexOf('#'+c.tok)>=0) cat=c.name; });
+  (en.category||[]).forEach(function(k){CFG.cats.forEach(function(c){ if(!cat&&k.term===c.tok) cat=c.name; });});
+  return {t:en.title.$t,link:link,img:img,txt:txt.slice(0,90),cat:cat,d:(en.published.$t||'').slice(0,10).replace(/-/g,'.')};
+};
+var card=function(p){return '<a class="mz-card" href="'+e(p.link)+'"><div class="mz-th'+(p.img?' img':'')+'"'+(p.img?' style="background-image:url(\''+e(p.img)+'\')"':'')+'>'+(p.cat?'<span class="mz-tag">'+e(p.cat)+'</span>':'')+'<em>'+e(p.t)+'</em></div><div class="mz-body"><b>'+e(p.t)+'</b><p>'+e(p.txt)+'</p><time>'+e(p.d)+'</time></div></a>'};
+var item=function(p,i){return '<a class="mz-li" href="'+e(p.link)+'"><s>'+(i+1)+'</s><span>'+e(p.t)+'</span></a>'};
+var notice=function(p){return /^\[공지\]/.test(p.t)};
+root.innerHTML='<div class="mz-hero"><small>'+e(CFG.badge)+'</small><h2>'+e(CFG.title)+'</h2><p>'+e(CFG.desc)+'</p><form class="mz-search" action="/search"><input name="q" placeholder="'+e(CFG.ph)+'" aria-label="블로그 검색"><button>검색</button></form></div>'
+ +'<div class="mz-cats">'+CFG.cats.map(function(c){return '<a class="mz-cat" href="'+q(c.tok)+'"><i></i><b>'+e(c.name)+'</b><span>'+e(c.sub)+'</span></a>'}).join('')+'</div>'
+ +'<div class="mz-h"><h3>최신 글</h3><a href="/search">전체 보기 →</a></div><div class="mz-grid" id="mz-new"><div class="mz-empty">불러오는 중…</div></div>'
+ +'<div class="mz-two" id="mz-catbox"></div><a class="mz-more" href="/search">전체 글 보기</a>';
+feed('max-results=14').then(function(list){
+  var posts=list.map(info).filter(function(p){return !notice(p)}).slice(0,CFG.latest);
+  document.getElementById('mz-new').innerHTML=posts.length?posts.map(card).join(''):'<div class="mz-empty">아직 글이 없습니다.</div>';
+});
+var box=document.getElementById('mz-catbox');
+CFG.cats.forEach(function(c,ci){
+  var d=document.createElement('div'); d.className='mz-box'; d.innerHTML='<div class="mz-h"><h3>'+e(c.name)+'</h3><a href="'+q(c.tok)+'">더 보기 →</a></div><div class="mz-empty">불러오는 중…</div>'; box.appendChild(d);
+  feed('max-results=6&q='+encodeURIComponent(c.find)).then(function(list){
+    var posts=list.map(info).filter(function(p){return !notice(p)}).slice(0,5);
+    d.lastChild.outerHTML=posts.length?'<div>'+posts.map(item).join('')+'</div>':'<div class="mz-empty">곧 글이 올라옵니다.</div>';
+  });
+});
+})();
+</script>

@@ -1,0 +1,33 @@
+name: 메인화면 꾸미기 미리보기
+
+# branding/home 의 꾸미기 코드를 실제 블로그 화면에 임시로 넣어 스크린샷을 찍습니다 (블로그는 바뀌지 않음).
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["branding/home/**", "tools/preview_home.js"]
+
+permissions:
+  contents: write
+
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: |
+          npm i --no-save playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
+          node tools/preview_home.js
+      - run: |
+          git config user.name "blog-auto bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add posts/screens/home
+          git diff --cached --quiet && exit 0
+          git commit -m "메인화면 미리보기 스크린샷"
+          git push origin "HEAD:$GITHUB_REF_NAME"
