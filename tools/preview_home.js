@@ -27,6 +27,7 @@ const blogs = [['5060', 'https://eowkdqn37.blogspot.com/'], ['shop', 'https://sa
       }, { gadget, css });
       await page.waitForTimeout(4000);
       await page.screenshot({ path: `posts/screens/home/${key}-${dev}.png`, fullPage: true });
+      await page.locator('#mz-home').screenshot({ path: `posts/screens/home/${key}-${dev}-gadget.png` });
       console.log('ok', key, dev);
       await ctx.close();
     }
