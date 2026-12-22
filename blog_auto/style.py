@@ -60,7 +60,7 @@ def split(text):
 
 
 def table_to_html(tbl):
-    head = [c for c in re.findall(r"<th[^>]*>(.*?)</th>", tbl, re.S)]
+    head = [c for c in re.findall(r"<th\b[^>]*>(.*?)</th>", tbl, re.S)]
     rows = []
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", tbl, re.S):
         if "<td" not in tr:

@@ -91,3 +91,12 @@ def test_shop_rules():
     assert post_file.problems(post_file.parse(ok), shop=True) == []
     hype = base.replace("<p>A</p>", "<p>무릎 통증 완치</p>", 1)
     assert "완치" in " ".join(post_file.problems(post_file.parse(hype), shop=True))
+
+
+def test_table_head_with_thead():
+    from blog_auto import style
+    rows = "<tr><td>1</td><td>2</td></tr>"
+    plain = style.table_to_html(f"<table><tr><th>가</th><th>나</th></tr>{rows}</table>")
+    wrapped = style.table_to_html(f"<table><thead><tr><th>가</th><th>나</th></tr></thead><tbody>{rows}</tbody></table>")
+    assert wrapped == plain
+    assert wrapped.count("<tr") == 2 and wrapped.count("<th ") == 2
