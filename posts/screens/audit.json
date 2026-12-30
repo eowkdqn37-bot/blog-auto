@@ -1,0 +1,2474 @@
+{
+ "5060": {
+  "count": 35,
+  "duplicateUrls": [],
+  "missingInternal": [],
+  "broken": [],
+  "unverified": [
+   {
+    "href": "https://www.npsonair.kr/advantages/4051",
+    "status": 403,
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/0-770-1.html"
+    ]
+   },
+   {
+    "href": "https://khan.co.kr/article/202612231956005",
+    "status": 403,
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/52-4550-1.html"
+    ]
+   },
+   {
+    "href": "https://help.3o3.co.kr/hc/ko/articles/27710413479833",
+    "status": 403,
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/1-19.html"
+    ]
+   },
+   {
+    "href": "https://www.bntnews.co.kr/article/view/bnt202612240005",
+    "status": 403,
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/4-1.html"
+    ]
+   },
+   {
+    "href": "https://www.khan.co.kr/article/202512161540001",
+    "status": 403,
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/4-1.html"
+    ]
+   },
+   {
+    "href": "https://www.khan.co.kr/article/202609180600071/",
+    "status": 403,
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/2027-65.html"
+    ]
+   },
+   {
+    "href": "https://www.busan.go.kr/water/FAQ/1384364",
+    "status": 0,
+    "error": "UND_ERR_CONNECT_TIMEOUT",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/4-1.html"
+    ]
+   },
+   {
+    "href": "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0048M0.do?tab=tab2",
+    "status": 0,
+    "error": "ECONNRESET",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/2027-1-25.html"
+    ]
+   },
+   {
+    "href": "https://www.korea.kr/news/policyNewsView.do?newsId=148957828",
+    "status": 0,
+    "error": "UND_ERR_SOCKET",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/2027-1_082856782.html",
+     "https://eowkdqn37.blogspot.com/2026/12/2027.html"
+    ]
+   },
+   {
+    "href": "https://www.korea.kr/news/reporterView.do?newsId=148956877",
+    "status": 0,
+    "error": "UND_ERR_SOCKET",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/2027-1_01746640720.html"
+    ]
+   },
+   {
+    "href": "https://www.law.go.kr/법령/국민연금법",
+    "status": 0,
+    "error": "UND_ERR_CONNECT_TIMEOUT",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/2027-1-25.html"
+    ]
+   },
+   {
+    "href": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791854",
+    "status": 0,
+    "error": "UND_ERR_SOCKET",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/2027-1-25.html"
+    ]
+   },
+   {
+    "href": "https://www.kdca.go.kr/bbs/kdca/41/313801/artclView.do",
+    "status": 0,
+    "error": "UND_ERR_SOCKET",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/65.html"
+    ]
+   },
+   {
+    "href": "https://www.mohw.go.kr/menu.es?mid=a10706050300",
+    "status": 0,
+    "error": "UND_ERR_SOCKET",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/2027-x-50.html"
+    ]
+   },
+   {
+    "href": "https://www.korea.kr/news/policyNewsView.do?newsId=148974757",
+    "status": 0,
+    "error": "UND_ERR_SOCKET",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/2027-12-37.html",
+     "https://eowkdqn37.blogspot.com/2026/12/2027-1.html"
+    ]
+   },
+   {
+    "href": "https://www.kdca.go.kr/bbs/kdca/42/309528/artclView.do",
+    "status": 0,
+    "error": "UND_ERR_SOCKET",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/blog-post_15.html"
+    ]
+   },
+   {
+    "href": "https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=134&menuLv=1",
+    "status": 0,
+    "error": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/50-60.html"
+    ]
+   },
+   {
+    "href": "https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuLv=1&menuCd=135",
+    "status": 0,
+    "error": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/50-60.html"
+    ]
+   },
+   {
+    "href": "https://www.nps.or.kr",
+    "status": 0,
+    "error": "ECONNRESET",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/2026-95-43.html"
+    ]
+   },
+   {
+    "href": "https://ilovegohyang.go.kr",
+    "status": 0,
+    "error": "UND_ERR_CONNECT_TIMEOUT",
+    "from": [
+     "https://eowkdqn37.blogspot.com/2026/12/2026-40-5.html"
+    ]
+   }
+  ],
+  "search": {
+   "연금노후": 7,
+   "지원금복지": 4,
+   "건강의료": 11,
+   "세금절세": 3,
+   "건강보험": 17,
+   "의료비": 8,
+   "연말정산": 7,
+   "국민연금": 22,
+   "기초연금": 17,
+   "한파": 5,
+   "에너지바우처": 4,
+   "노인일자리": 5,
+   "독감": 3,
+   "실손": 4,
+   "건강검진": 2,
+   "예방접종": 4,
+   "장기요양": 5,
+   "통합돌봄": 2,
+   "실손보험": 3,
+   "근로장려금": 4,
+   "연금": 26,
+   "건강": 22,
+   "귀농": 1,
+   "농지연금": 2,
+   "노인": 16
+  },
+  "checked": 207,
+  "posts": [
+   {
+    "title": "2027년 치아 없는 65세 이상 임플란트 건강보험, 완전틀니와 본인부담 3배 차이 계산과 7년 규칙",
+    "published": "2026-12-29T14:03:53.099-08:00",
+    "updated": "2026-12-29T14:03:53.099-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027-65-3-7.html",
+    "chars": 4532,
+    "category": true,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=건강보험",
+     "https://eowkdqn37.blogspot.com/search?q=의료비",
+     "https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=380402&mid=a10505000000&tag=",
+     "https://www.kha.or.kr/kha_home/notice_list.do?articleNo=47796&mode=view",
+     "https://www.law.go.kr/LSW/flDownload.do?flSeq=169130851",
+     "https://www.nhis.or.kr/static/html/wbma/c/wbmac0221.html",
+     "https://www.nhis.or.kr/static/html/wbma/c/wbmac0221_2.pdf",
+     "https://www.nhis.or.kr/static/html/wbma/c/wbmac0217.html",
+     "https://www.law.go.kr/LSW/flDownload.do?flSeq=167071591",
+     "https://dailydental.co.kr/mobile/article.html?no=136277",
+     "https://www.dentalnews.or.kr/news/article.html?no=47453",
+     "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03020886645649328",
+     "https://www.dentalarirang.com/news/articleView.html?idxno=48733",
+     "https://eowkdqn37.blogspot.com/search?q=건강의료",
+     "https://eowkdqn37.blogspot.com/search?q=건강의료"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "12월 31일 마감 IRP·연금저축 세액공제 한도, 연봉 3천만 원이면 321만 원만 넣어도 되는 이유",
+    "published": "2026-12-28T14:03:54.664-08:00",
+    "updated": "2026-12-28T14:03:54.664-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/12-31-irp-3-321.html",
+    "chars": 5143,
+    "category": true,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=연말정산",
+     "https://eowkdqn37.blogspot.com/search?q=국민연금",
+     "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875",
+     "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6594&cntntsId=7873",
+     "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7888",
+     "https://law.go.kr/lsLinkCommonInfo.do?ancYnChk=&chrClsCd=&lsJoLnkSeq=1021863203",
+     "https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=126655",
+     "https://fss.or.kr/fss/main/contents.do?menuNo=200974",
+     "https://www.fss.or.kr/fss/main/contents.do?menuNo=201003",
+     "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2056&ccfNo=3&cciNo=2&cnpClsNo=1",
+     "https://www.seoul.co.kr/news/economy/2026/12/22/20261222031005",
+     "https://eowkdqn37.blogspot.com/search?q=세금절세",
+     "https://eowkdqn37.blogspot.com/search?q=세금절세"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "국민연금 수급자 연금소득 연말정산과 종합소득세 신고 대상, 세금 0원인 770만 원 선과 1월 환급",
+    "published": "2026-12-27T14:03:50.031-08:00",
+    "updated": "2026-12-27T14:03:50.031-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/0-770-1.html",
+    "chars": 4816,
+    "category": true,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=연말정산",
+     "https://eowkdqn37.blogspot.com/search?q=국민연금",
+     "https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0088M0.do",
+     "https://nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN25059928",
+     "https://nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN24001061",
+     "https://www.npsonair.kr/advantages/4051",
+     "https://www.etoday.co.kr/news/view/2661176",
+     "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7888",
+     "https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238978",
+     "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7664&mi=2224",
+     "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1349597",
+     "https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=126416",
+     "https://eowkdqn37.blogspot.com/search?q=세금절세",
+     "https://eowkdqn37.blogspot.com/search?q=세금절세"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "기초연금 국민연금 연계감액 계산법, 월 52만 4,550원 넘어도 안 깎이는 경우와 1월 인상 뒤 합계",
+    "published": "2026-12-26T14:03:49.444-08:00",
+    "updated": "2026-12-26T14:03:49.444-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/52-4550-1.html",
+    "chars": 5061,
+    "category": true,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=기초연금",
+     "https://eowkdqn37.blogspot.com/search?q=국민연금",
+     "https://nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN24001038",
+     "https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0100M0.do",
+     "https://basicpension.mohw.go.kr/menu.es?mid=a10103010000",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/1963/3-2-1-6/parsed/content.view.html",
+     "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156792116",
+     "https://biz.heraldcorp.com/article/10914177",
+     "https://www.etoday.co.kr/news/view/2663624",
+     "https://khan.co.kr/article/202612231956005",
+     "https://eowkdqn37.blogspot.com/search?q=연금노후",
+     "https://eowkdqn37.blogspot.com/search?q=연금노후"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "노인 빙판 낙상 고관절 골절 수술비와 건강보험, 본인부담 약 193만 원 계산과 간병비 줄이는 병실",
+    "published": "2026-12-25T14:03:49.562-08:00",
+    "updated": "2026-12-25T14:03:49.562-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/193.html",
+    "chars": 5076,
+    "category": true,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=의료비",
+     "https://eowkdqn37.blogspot.com/search?q=한파",
+     "https://www.kiri.or.kr/PDF/weeklytrend/20241223/trend20241223_3.pdf",
+     "http://www.khanews.com/news/articleView.html?idxno=249500",
+     "https://www.law.go.kr/LSW/flDownload.do?flSeq=169130851",
+     "http://www.mediwelfare.com/news/articleView.html?idxno=4526",
+     "https://www.nhis.or.kr/static/alim/paper/oldpaper/202408/sub/section4_7.html",
+     "https://www.nhis.or.kr/renewal_popup/poster/20260701_poster_longdesc_1.html",
+     "https://www.nhis.or.kr/static/alim/paper/oldpaper/202309/sub/section2_5.html",
+     "https://www.imaeil.com/page/view/2026101518383861204",
+     "https://www.nhis.or.kr/magazin/161/html/sub3.html",
+     "https://www.msdmanuals.com/ko/home/기본-정보-부상-및-중독/골절/고관절-골절",
+     "https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=214",
+     "https://www.kdca.go.kr/bbs/kdca/42/312311/artclView.do",
+     "https://mt.co.kr/policy/2026/12/21/2026122110252654547",
+     "https://bravo.etoday.co.kr/view/atc_view/20668",
+     "https://www.hanam.go.kr/sotong/contents.do?key=9410",
+     "https://eowkdqn37.blogspot.com/search?q=건강의료",
+     "https://eowkdqn37.blogspot.com/search?q=건강의료"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "연말정산 간소화 부모님 자료제공 동의 방법, 일괄제공 1월 19일 마감과 형제 중 한 명 규칙",
+    "published": "2026-12-24T14:03:49.137-08:00",
+    "updated": "2026-12-24T14:03:49.137-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/1-19.html",
+    "chars": 4568,
+    "category": true,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=연말정산",
+     "https://eowkdqn37.blogspot.com/search?q=의료비",
+     "https://call.nts.go.kr/call/qna/selectHomeQnaInfo.do?mi=12984",
+     "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1347979",
+     "https://hometax.speedycdn.net/dn_dir/webdown/%EC%9E%90%EB%A3%8C%EC%A0%9C%EA%B3%B5%EB%8F%99%EC%9D%98%EC%8B%A0%EC%B2%AD.pdf",
+     "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7874",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148827540",
+     "https://www.etoday.co.kr/news/view/2655739",
+     "https://www.nursenews.co.kr/news/articleView.html?idxno=47919",
+     "https://www.ksw-news.com/news/articleView.html?idxno=3077959",
+     "https://www.imaeil.com/page/view/2026011715260476074",
+     "https://help.3o3.co.kr/hc/ko/articles/27710413479833",
+     "https://eowkdqn37.blogspot.com/search?q=세금절세",
+     "https://eowkdqn37.blogspot.com/search?q=세금절세"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "수도 계량기 동파 예방법과 동파 신고 수리비, 사흘 물 틀어 둔 요금과 4만 1천 원 비교",
+    "published": "2026-12-23T14:03:50.343-08:00",
+    "updated": "2026-12-23T14:03:50.343-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/4-1.html",
+    "chars": 4648,
+    "category": true,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=한파",
+     "https://eowkdqn37.blogspot.com/search?q=에너지바우처",
+     "https://mediahub.seoul.go.kr/archives/2020127",
+     "https://mediahub.seoul.go.kr/archives/2012846",
+     "https://mediahub.seoul.go.kr/archives/2003221",
+     "https://mediahub.seoul.go.kr/archives/2006118",
+     "https://mediahub.seoul.go.kr/archives/2002060",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148753549",
+     "https://minwon.waterworksh.incheon.kr/cvpl/guid/CCS01015.do",
+     "https://www.incheon.go.kr/water/WA010005/2077936",
+     "https://www.busan.go.kr/water/FAQ/1384364",
+     "https://www.paju.go.kr/www/www_02/environment/environment_04/environment_04_05/environment_04_05_04.jsp",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/629/4-2-2-1/parsed/content.view.html",
+     "https://www.scourt.go.kr/portal/gongbo/PeoplePopupView.work?gubun=23&seqNum=1737",
+     "https://www.newspim.com/news/view/20261113001378",
+     "https://www.khan.co.kr/article/202512161540001",
+     "https://www.imaeil.com/page/view/2026101310105301462",
+     "https://www.bntnews.co.kr/article/view/bnt202612240005",
+     "https://eowkdqn37.blogspot.com/search?q=건강의료",
+     "https://eowkdqn37.blogspot.com/search?q=건강의료"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "기초연금 저소득층 추가 지급 2027 대상과 금액, 구간별 1년 차액과 생계급여 계산",
+    "published": "2026-12-22T14:03:49.632-08:00",
+    "updated": "2026-12-22T14:03:49.632-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027-1_082856782.html",
+    "chars": 4598,
+    "category": true,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=기초연금",
+     "https://eowkdqn37.blogspot.com/search?q=국민연금",
+     "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156792116",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/1963/3-2-1-6/parsed/content.view.html",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148957828",
+     "https://www.korea.kr/news/customizedNewsView.do?newsId=148969545",
+     "https://www.geumcheon.go.kr/portal/contents.do?key=536",
+     "https://www.etoday.co.kr/news/view/2663624",
+     "https://m.sedaily.com/article/20129896",
+     "https://www.segye.com/newsView/20261204506885",
+     "https://www.segye.com/newsView/20261019509137",
+     "https://eowkdqn37.blogspot.com/search?q=연금노후",
+     "https://eowkdqn37.blogspot.com/search?q=연금노후"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "2027 설 기차표 예매 일정과 경로우대 할인, 65세 이상 먼저 예매하는 법과 요금 계산",
+    "published": "2026-12-21T14:04:05.276-08:00",
+    "updated": "2026-12-21T14:04:05.276-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027-65.html",
+    "chars": 4433,
+    "category": true,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=한파",
+     "https://eowkdqn37.blogspot.com/search?q=기초연금",
+     "https://info.korail.com/info/selectBbsNttList.do?bbsNo=205&key=817&pageIndex=8",
+     "https://info.korail.com/info/selectBbsNttView.do?key=911&bbsNo=199&nttNo=26019",
+     "https://www.korea.kr/briefing/policyBriefingView.do?newsId=148970171",
+     "https://easylaw.go.kr/CSP/CnpClsMainBtr.laf?ccfNo=2&cciNo=3&cnpClsNo=1&csmSeq=1963&menuType=cnpcls&popMenu=ov",
+     "https://zdnet.co.kr/view/?no=20260818133555",
+     "https://www.gukjenews.com/news/articleView.html?idxno=3773177",
+     "https://www.vegannews.co.kr/news/article.html?no=387207",
+     "https://www.khan.co.kr/article/202609180600071/",
+     "https://eowkdqn37.blogspot.com/search?q=연금노후",
+     "https://eowkdqn37.blogspot.com/search?q=연금노후"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "집이냐 논밭이냐, 주택연금·농지연금 가입 조건과 70대 예상 월 수령액 표",
+    "published": "2026-12-20T17:03:49.266-08:00",
+    "updated": "2026-12-20T17:03:49.266-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/70.html",
+    "chars": 3418,
+    "category": true,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=기초연금",
+     "https://eowkdqn37.blogspot.com/search?q=국민연금",
+     "https://www.mt.co.kr/finance/2026/02/17/2026021317273536044",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/730/2-1-3-36/parsed/content.view.html",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/2056/4-2-2-2/parsed/content.view.html",
+     "https://bravo.etoday.co.kr/view/atc_view/18917",
+     "https://www.hf.go.kr",
+     "https://www.fbo.or.kr",
+     "https://eowkdqn37.blogspot.com/search?q=연금노후",
+     "https://eowkdqn37.blogspot.com/search?q=연금노후"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "2027 노인일자리 합격 발표 확인과 1월 활동 시작, 첫 달 활동비 직접 계산",
+    "published": "2026-12-20T14:03:48.515-08:00",
+    "updated": "2026-12-20T14:03:48.515-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027-1_01746640720.html",
+    "chars": 4394,
+    "category": true,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=노인일자리",
+     "https://eowkdqn37.blogspot.com/search?q=기초연금",
+     "https://eiec.kdi.re.kr/policy/materialView.do?num=290189",
+     "https://eiec.kdi.re.kr/policy/materialView.do?num=290722",
+     "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156742417",
+     "https://www.mohw.go.kr/menu.es?mid=a10712020100",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/1696/3-3-1-6/parsed/content.view.html",
+     "https://www.segye.com/newsView/20261130518461",
+     "https://www.korea.kr/news/reporterView.do?newsId=148956877",
+     "https://eowkdqn37.blogspot.com/search?q=지원금복지",
+     "https://eowkdqn37.blogspot.com/search?q=지원금복지"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "[공지] 운영 원칙과 면책 안내 - 글을 쓰고 고치는 기준",
+    "published": "2026-12-19T18:03:48.556-08:00",
+    "updated": "2026-12-19T18:03:48.556-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/blog-post_19.html",
+    "chars": 1752,
+    "category": false,
+    "images": [],
+    "links": [],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "국민연금 2027년 1월 지급일 25일, 물가 따라 오르는 연금액 미리 계산하는 법",
+    "published": "2026-12-19T17:03:49.595-08:00",
+    "updated": "2026-12-19T17:03:49.595-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027-1-25.html",
+    "chars": 3284,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=국민연금",
+     "https://eowkdqn37.blogspot.com/search?q=기초연금",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148957832",
+     "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1309186_1114.html",
+     "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791854",
+     "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0048M0.do?tab=tab2",
+     "https://www.law.go.kr/법령/국민연금법"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "노인 독감 걸렸을 때 치료제 건강보험 적용과 병원비, 65세 검사 없이 타미플루와 주사 비교",
+    "published": "2026-12-19T14:03:48.371-08:00",
+    "updated": "2026-12-19T14:03:48.371-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/65.html",
+    "chars": 3878,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=독감",
+     "https://eowkdqn37.blogspot.com/search?q=실손",
+     "https://www.kdca.go.kr/bbs/kdca/41/313801/artclView.do",
+     "https://www.kdca.go.kr/bbs/kdca/42/312593/artclView.do",
+     "https://www.kdca.go.kr/bbs/kdca/41/311082/artclView.do",
+     "https://dailypharm.com/user/news/342875",
+     "https://www.imaeil.com/page/view/2026101113003563765",
+     "https://www.health.kr/drug/2010071200001",
+     "https://www.dailypharm.com/user/news/341560"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "2027년 국가건강검진 대상자와 항목, 홀수년생 나이별 추가 검사와 흉부 X선 50세 변경",
+    "published": "2026-12-18T14:03:49.640-08:00",
+    "updated": "2026-12-18T14:03:49.640-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027-x-50.html",
+    "chars": 4244,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=건강검진",
+     "https://eowkdqn37.blogspot.com/search?q=예방접종",
+     "https://www.mohw.go.kr/menu.es?mid=a10706020200",
+     "https://www.mohw.go.kr/menu.es?mid=a10706050300",
+     "https://www.cancer.go.kr/lay1/S1T261C262/contents.do",
+     "https://news.seoul.go.kr/welfare/archives/200754",
+     "https://www.doctorsnews.co.kr/news/articleView.html?idxno=162802",
+     "https://www.k-health.com/news/articleView.html?idxno=88563",
+     "https://www.imaeil.com/page/view/2026101112542094268",
+     "https://dailypharm.com/user/news/335951"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "2027 경제전망 금리·물가·환율·유가가 5060 노후에 주는 영향, 연금·예금·대출 계산",
+    "published": "2026-12-18T03:03:50.195-08:00",
+    "updated": "2026-12-18T03:03:50.195-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027-5060.html",
+    "chars": 4411,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=국민연금",
+     "https://eowkdqn37.blogspot.com/search?q=기초연금",
+     "https://www.fnnews.com/news/202611261002322163",
+     "https://www.segye.com/newsView/20261202503132",
+     "https://www.economicsignal.co.kr/news/articleView.html?idxno=2271",
+     "https://kbthink.com/investment/fx/monthly/261126-1.html",
+     "https://www.newsway.co.kr/news/view?ud=2026121415023970878",
+     "https://www.snmnews.com/news/articleView.html?idxno=578884",
+     "https://www.metroseoul.co.kr/article/20261129500123",
+     "https://view.asiae.co.kr/article/2026121615473724651",
+     "https://www.fnnews.com/news/202612160555401029"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "2027년 장기요양 재가급여 월 한도액과 본인부담, 1·2등급 37만 원 오른 한도 다 쓰면 내는 돈",
+    "published": "2026-12-17T14:03:55.914-08:00",
+    "updated": "2026-12-17T14:03:55.914-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027-12-37.html",
+    "chars": 3706,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=장기요양",
+     "https://eowkdqn37.blogspot.com/search?q=통합돌봄",
+     "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156787374",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148974757",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/2038/3-3-1-3/parsed/content.view.html",
+     "https://www.nhis.or.kr/static/html/wbda/c/wbdac05.html"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "연말정산 부모님 의료비 세액공제와 실손보험금 차감, 형제 중 누가 받을지 3% 문턱 계산",
+    "published": "2026-12-16T14:03:48.056-08:00",
+    "updated": "2026-12-16T14:03:48.056-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/3.html",
+    "chars": 3864,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=연말정산",
+     "https://eowkdqn37.blogspot.com/search?q=실손보험",
+     "https://nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1348212",
+     "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1347979",
+     "https://nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1355058",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148827540",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148882618"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "한파 노인 한랭질환 증상과 한파쉼터 찾는 법, 체감온도 계산과 저체온증 응급조치",
+    "published": "2026-12-15T14:03:49.832-08:00",
+    "updated": "2026-12-15T14:03:49.832-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/blog-post_15.html",
+    "chars": 4603,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=에너지바우처",
+     "https://eowkdqn37.blogspot.com/search?q=예방접종",
+     "https://www.kdca.go.kr/bbs/kdca/41/313616/artclView.do",
+     "https://www.kdca.go.kr/bbs/kdca/42/309528/artclView.do",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148975490",
+     "https://www.weather.go.kr/w/hazard/coldwave/safety-guide.do",
+     "https://data.kma.go.kr/climate/windChill/selectWindChillChart.do",
+     "https://www.nhis.or.kr/magazin/128/html/c04.html",
+     "https://m.korea.kr/news/reporterView.do?newsId=148967231",
+     "https://mediahub.seoul.go.kr/archives/2016680"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "2027년 건강보험료율 동결과 장기요양보험료 인상, 은퇴자 1월 고지서 미리 계산",
+    "published": "2026-12-14T14:03:48.545-08:00",
+    "updated": "2026-12-14T14:03:48.545-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027-1.html",
+    "chars": 3459,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=건강보험",
+     "https://eowkdqn37.blogspot.com/search?q=국민연금",
+     "https://www.korea.kr/policy/civilView.do?newsId=156780681",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148974757",
+     "https://www.nhis.or.kr/renewal_popup/poster/20260204_poster_longdesc_1.html",
+     "https://www.nhis.or.kr/static/alim/paper/oldpaper/202209/sub/17.html",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/1063/2-1-3-5/parsed/content.view.html",
+     "https://biz.sbs.co.kr/amp/article/20000344906"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "연말정산 부모님 부양가족 공제 조건, 연금 516만 원 기준과 형제 중복 피하는 법",
+    "published": "2026-12-13T15:03:49.527-08:00",
+    "updated": "2026-12-13T15:03:49.527-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/516.html",
+    "chars": 4113,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=연말정산",
+     "https://eowkdqn37.blogspot.com/search?q=국민연금",
+     "https://nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1348212",
+     "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7888",
+     "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7874",
+     "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&cntntsId=7667",
+     "https://www.newsis.com/view/NISX20260123_0003487493",
+     "https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0088M0.do",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/1963/3-4-1-5/parsed/content.view.html",
+     "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1347979"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "정년퇴직자 실업급여 수급 조건과 금액, 12월 퇴직과 1월 퇴직 하루 지급액 차이",
+    "published": "2026-12-12T18:03:48.529-08:00",
+    "updated": "2026-12-12T18:03:48.529-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/12-1.html",
+    "chars": 3660,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=노인일자리",
+     "https://eowkdqn37.blogspot.com/search?q=국민연금",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/722/2-1-1-14/parsed/content.view.html",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/722/2-3-1-9/parsed/content.view.html",
+     "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19866",
+     "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744",
+     "https://www.work24.go.kr"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "에너지바우처 신청 자격과 금액, 12월 31일 마감 전 우리 집 해당 여부 확인",
+    "published": "2026-12-12T17:03:49.885-08:00",
+    "updated": "2026-12-12T17:03:49.885-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/12-31.html",
+    "chars": 3823,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1309922_1114.html",
+     "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309896_1141.html",
+     "https://news.seoul.go.kr/env/archives/570227",
+     "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/170588/view",
+     "https://www.energyv.or.kr"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "2026 연말정산 달라지는 점, 고향사랑기부 40%와 놓친 환급 5년 치 받는 법",
+    "published": "2026-12-11T16:17:54.575-08:00",
+    "updated": "2026-12-11T16:17:54.575-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2026-40-5.html",
+    "chars": 4580,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=근로장려금",
+     "https://eowkdqn37.blogspot.com/search?q=연금",
+     "https://intn.co.kr/news/articleView.html?idxno=2047657",
+     "https://www.nabo.go.kr/board/file/bulkDown.do?idx=9022&bid=19",
+     "https://www.intn.co.kr/news/articleView.html?idxno=3000735",
+     "https://www.hometax.go.kr",
+     "https://ilovegohyang.go.kr"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "2027년부터 달라지는 5060 복지 제도, 기초연금·국민연금·간병비 7가지 변화",
+    "published": "2026-12-11T14:17:54.766-08:00",
+    "updated": "2026-12-11T14:17:54.766-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027-5060-7.html",
+    "chars": 5063,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=기초연금",
+     "https://eowkdqn37.blogspot.com/search?q=국민연금",
+     "https://mohw.go.kr/board.es?act=view&bid=0027&list_no=1492776&mid=a10503010100&nPage=1",
+     "https://eiec.kdi.re.kr/policy/materialView.do?num=284825",
+     "https://eiec.kdi.re.kr/policy/materialView.do?num=290189",
+     "https://eiec.kdi.re.kr/policy/materialView.do?num=284266",
+     "https://www.korea.kr/news/reporterView.do?newsId=148959850",
+     "https://www.etoday.co.kr/news/view/2657899",
+     "https://news.mtn.co.kr/article/2026120917312569514"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "50대 60대 무료 예방접종 대상과 접종 시기, 출생연도로 보는 독감·코로나·폐렴구균",
+    "published": "2026-12-10T14:17:53.868-08:00",
+    "updated": "2026-12-10T14:17:53.868-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/50-60.html",
+    "chars": 5139,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=건강",
+     "https://eowkdqn37.blogspot.com/search?q=기초연금",
+     "https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=134&menuLv=1",
+     "https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuLv=1&menuCd=135",
+     "https://www.kdca.go.kr/bbs/kdca/41/312835/artclView.do",
+     "https://www.kdca.go.kr/bbs/kdca/41/312644/artclView.do",
+     "https://www.kdca.go.kr/bbs/kdca/41/313525/artclView.do",
+     "https://www.kdca.go.kr/bbs/kdca/41/313683/artclView.do"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "2027년 귀농 귀촌 지원사업과 신청 시기, 창업 3억·주택 7,500만 원 융자 갚는 돈 계산",
+    "published": "2026-12-09T16:17:54.462-08:00",
+    "updated": "2026-12-09T16:17:54.462-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027-3-7500.html",
+    "chars": 4266,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=귀농",
+     "https://eowkdqn37.blogspot.com/search?q=농지연금",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/1765/3-1-1-10/parsed/content.view.html",
+     "https://eiec.kdi.re.kr/policy/materialView.do?num=283256",
+     "https://www.greendaero.go.kr",
+     "https://www.wikitree.co.kr/articles/1141626",
+     "https://view.asiae.co.kr/article/2026061815510199866"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "국민연금 개혁 2026 달라진 점, 보험료 9.5%와 소득대체율 43%로 내 연금은 얼마나 바뀌나",
+    "published": "2026-12-09T06:18:02.155-08:00",
+    "updated": "2026-12-09T06:18:02.155-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2026-95-43.html",
+    "chars": 3278,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=기초연금",
+     "https://eowkdqn37.blogspot.com/search?q=국민연금",
+     "https://www.newsis.com/view/NISX20251229_0003457395",
+     "https://www.korea.kr/news/reporterView.do?newsId=148959850",
+     "https://www.mohw.go.kr/menu.es?mid=a10716020000",
+     "https://www.nps.or.kr"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "통합돌봄 신청 방법과 대상, 부모님이 살던 집에서 돌봄 받는 절차 5단계",
+    "published": "2026-12-09T01:17:55.388-08:00",
+    "updated": "2026-12-09T01:17:55.388-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/5.html",
+    "chars": 2943,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eowkdqn37.blogspot.com/search?q=노인",
+     "https://eowkdqn37.blogspot.com/search?q=기초연금",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148956139",
+     "https://biz.sbs.co.kr/amp/article/20000277236",
+     "https://www.hankyung.com/article/202603272161i",
+     "https://www.mohw.go.kr"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "근로장려금 반기 신청 방법, 2027년 3월 하반기분 신청 전 확인할 것",
+    "published": "2026-12-09T00:17:54.381-08:00",
+    "updated": "2026-12-09T00:17:54.381-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027-3.html",
+    "chars": 4662,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eiec.kdi.re.kr/policy/materialView.do?num=286155",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148971068",
+     "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1310188_1118.html",
+     "https://eiec.kdi.re.kr/policy/materialView.do?num=290726&topic=O",
+     "https://www.hometax.go.kr"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "[공지] 문의하기",
+    "published": "2026-12-08T21:17:56.958-08:00",
+    "updated": "2026-12-08T21:17:56.958-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/blog-post_59.html",
+    "chars": 752,
+    "category": false,
+    "images": [],
+    "links": [
+     "mailto:eowkdqn37@gmail.com"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "[공지] 개인정보처리방침",
+    "published": "2026-12-08T21:17:55.822-08:00",
+    "updated": "2026-12-08T21:17:55.822-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/blog-post_08.html",
+    "chars": 782,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://adssettings.google.com",
+     "https://www.aboutads.info",
+     "https://policies.google.com/technologies/ads?hl=ko",
+     "mailto:eowkdqn37@gmail.com"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "[공지] 블로그 소개 - About every(세상 모든 정보)",
+    "published": "2026-12-08T19:17:54.498-08:00",
+    "updated": "2026-12-08T19:17:54.498-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/about-every.html",
+    "chars": 835,
+    "category": false,
+    "images": [],
+    "links": [
+     "mailto:eowkdqn37@gmail.com"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "2027년 노인일자리 신청방법, 12월 24일 마감 전 유형 고르기와 준비할 것",
+    "published": "2026-12-08T19:17:53.160-08:00",
+    "updated": "2026-12-08T19:17:53.160-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027-12-24.html",
+    "chars": 3421,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://eiec.kdi.re.kr/policy/materialView.do?num=290189",
+     "https://eiec.kdi.re.kr/policy/materialView.do?num=290722",
+     "https://www.mohw.go.kr/menu.es?mid=a10712020100",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/1696/3-3-1-6/parsed/content.view.html",
+     "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156742417",
+     "https://www.seniorro.or.kr"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "2027년 기초연금 선정기준액과 수급자격, 내년에 달라지는 점 정리",
+    "published": "2026-12-08T05:21:58.586-08:00",
+    "updated": "2026-12-08T05:21:58.586-08:00",
+    "labels": [],
+    "url": "https://eowkdqn37.blogspot.com/2026/12/2027.html",
+    "chars": 3343,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148957828",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/1963/3-2-1-6/parsed/content.view.html",
+     "https://biz.sbs.co.kr/amp/article/20000331971",
+     "https://www.fnnews.com/news/202611251821369040",
+     "https://www.bokjiro.go.kr"
+    ],
+    "noAlt": 0,
+    "credit": []
+   }
+  ]
+ },
+ "shop": {
+  "count": 27,
+  "duplicateUrls": [
+   [
+    "https://saenghwal-hyodo.blogspot.com/2026/12/blog-post.html",
+    [
+     "[공지] 문의하기",
+     "[공지] 개인정보처리방침",
+     "[공지] 블로그 소개 - 생필품과 효도템 연구소"
+    ]
+   ]
+  ],
+  "missingInternal": [],
+  "broken": [
+   {
+    "href": "https://prod-calciumchloride.oxy.com/use-responsibly/melting-ice-sidewalks/",
+    "status": 404,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/1025kg-8-1kg-10.html"
+    ]
+   }
+  ],
+  "unverified": [
+   {
+    "href": "https://item.gmarket.co.kr/Item?goodscode=2070157570",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/kf94-100-1-10-1.html"
+    ]
+   },
+   {
+    "href": "https://item.gmarket.co.kr/Item?goodscode=1954465467",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/kf94-100-1-10-1.html"
+    ]
+   },
+   {
+    "href": "https://item.gmarket.co.kr/Item?goodscode=1962162553",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/kf94-100-1-10-1.html"
+    ]
+   },
+   {
+    "href": "https://item.gmarket.co.kr/Item?goodscode=2123156484",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/kf94-100-1-10-1.html"
+    ]
+   },
+   {
+    "href": "https://emart.ssg.com/item/itemView.ssg?itemId=1000050567366&siteNo=6001&salestrNo=6005",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/kf94-100-1-10-1.html"
+    ]
+   },
+   {
+    "href": "http://item.gmarket.co.kr/Item?goodscode=2186637644",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/kf94-100-1-10-1.html"
+    ]
+   },
+   {
+    "href": "http://item.gmarket.co.kr/Item?goodsCode=2178181752",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/kf94-100-1-10-1.html"
+    ]
+   },
+   {
+    "href": "https://www.rawpixel.com/image/14013882/image-paper-person-art",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/310-7.html"
+    ]
+   },
+   {
+    "href": "https://emart.ssg.com/item/itemView.ssg?itemId=1000540411875&siteNo=6001&salestrNo=6005",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/310-7.html"
+    ]
+   },
+   {
+    "href": "https://item.gmarket.co.kr/Item?goodsCode=4637951413",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/310-7.html"
+    ]
+   },
+   {
+    "href": "https://www.ssg.com/item/itemView.ssg?itemId=1000056717629",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/310-7.html"
+    ]
+   },
+   {
+    "href": "https://sports.khan.co.kr/article/201804251551003",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/170320-7.html"
+    ]
+   },
+   {
+    "href": "https://stocksnap.io/photo/spice-rack-7BFHFRHPUP",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/3-11-1.html"
+    ]
+   },
+   {
+    "href": "https://item.gmarket.co.kr/Item?goodscode=3293519268",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/1025kg-8-1kg-10.html"
+    ]
+   },
+   {
+    "href": "https://lady.khan.co.kr/cooking/article/202608101731001",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/3-11-1.html"
+    ]
+   },
+   {
+    "href": "https://item.gmarket.co.kr/Item?buyboxtype=ad&goodscode=3338576292",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/1025kg-8-1kg-10.html"
+    ]
+   },
+   {
+    "href": "https://item.gmarket.co.kr/Item?goodsCode=2831259124",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/1025kg-8-1kg-10.html"
+    ]
+   },
+   {
+    "href": "https://www.foodspring.co.kr/goods/detail/1208834",
+    "status": 202,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/1025kg-8-1kg-10.html"
+    ]
+   },
+   {
+    "href": "https://www.foodspring.co.kr/goods/detail/888740",
+    "status": 202,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/1025kg-8-1kg-10.html"
+    ]
+   },
+   {
+    "href": "https://lady.khan.co.kr/issue/article/202601211708001",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/1025kg-8-1kg-10.html"
+    ]
+   },
+   {
+    "href": "https://www.khan.co.kr/article/202606131600001",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/54-9-100ml-24.html"
+    ]
+   },
+   {
+    "href": "https://impfood.mfds.go.kr/CFBBB02F02/getCntntsDetail?cntntsSn=282428",
+    "status": 406,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/54-9-100ml-24.html"
+    ]
+   },
+   {
+    "href": "https://www.ssg.com/item/itemView.ssg?itemId=1000617382765",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/54-9-100ml-24.html"
+    ]
+   },
+   {
+    "href": "https://www.ssg.com/item/itemView.ssg?itemId=1000543764189",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/54-9-100ml-24.html"
+    ]
+   },
+   {
+    "href": "https://item.gmarket.co.kr/Item?goodscode=2346524571",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/54-9-100ml-24.html"
+    ]
+   },
+   {
+    "href": "https://item.gmarket.co.kr/Item?goodsCode=2633841263",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/12.html"
+    ]
+   },
+   {
+    "href": "https://item.gmarket.co.kr/Item?goodsCode=2259682012",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/12.html"
+    ]
+   },
+   {
+    "href": "https://item.gmarket.co.kr/Item?goodscode=2248798445",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/12.html"
+    ]
+   },
+   {
+    "href": "https://item.gmarket.co.kr/Item?goodsCode=1667596315",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/12.html"
+    ]
+   },
+   {
+    "href": "https://www.ssg.com/item/itemView.ssg?itemId=1000630877756",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/12.html"
+    ]
+   },
+   {
+    "href": "https://item.gmarket.co.kr/Item?goodsCode=2720683285",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/12.html"
+    ]
+   },
+   {
+    "href": "https://m.ssg.com/item/itemView.ssg?itemId=1000057349920",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/12.html"
+    ]
+   },
+   {
+    "href": "http://item.gmarket.co.kr/Item?goodscode=640880182",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/12.html"
+    ]
+   },
+   {
+    "href": "https://shinsegaemall.ssg.com/item/itemView.ssg?itemId=1000575353799",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/12.html"
+    ]
+   },
+   {
+    "href": "http://item.gmarket.co.kr/Item?goodscode=2732621284",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/12.html"
+    ]
+   },
+   {
+    "href": "https://www.khan.co.kr/article/202402061404011",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/330-7-1l.html"
+    ]
+   },
+   {
+    "href": "https://store.ohou.se/goods/3834059",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/330-7-1l.html"
+    ]
+   },
+   {
+    "href": "https://www.rawpixel.com/image/14326822/elephanta-calendar-theodule-deveria",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/2027-9.html"
+    ]
+   },
+   {
+    "href": "https://korea.kr/news/visualNewsView.do?newsId=148883397",
+    "status": 0,
+    "error": "The operation was aborted due to timeout",
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/54-9-100ml-24.html"
+    ]
+   },
+   {
+    "href": "https://www.kdca.go.kr/bbs/kdca/42/309770/artclView.do",
+    "status": 0,
+    "error": "UND_ERR_SOCKET",
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/12.html",
+     "https://saenghwal-hyodo.blogspot.com/2026/12/5-4-6.html"
+    ]
+   },
+   {
+    "href": "https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=214",
+    "status": 0,
+    "error": "UND_ERR_SOCKET",
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/12.html",
+     "https://saenghwal-hyodo.blogspot.com/2026/12/47-4-3.html"
+    ]
+   },
+   {
+    "href": "https://www.korea.kr/news/policyNewsView.do?newsId=148924024",
+    "status": 0,
+    "error": "UND_ERR_SOCKET",
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/12.html"
+    ]
+   },
+   {
+    "href": "https://news.jkn.co.kr/post/1148432",
+    "status": 202,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/2027-9.html"
+    ]
+   },
+   {
+    "href": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156724174",
+    "status": 0,
+    "error": "UND_ERR_SOCKET",
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/330-7-1l.html"
+    ]
+   },
+   {
+    "href": "https://m.ssg.com/item/itemView.ssg?itemId=1000517873579",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/618-6-1.html"
+    ]
+   },
+   {
+    "href": "https://www.ssg.com/item/itemView.ssg?itemId=1000266013415",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/618-6-1.html"
+    ]
+   },
+   {
+    "href": "https://www.ssg.com/item/itemView.ssg?itemId=1000188933272",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/618-6-1.html"
+    ]
+   },
+   {
+    "href": "https://www.ssg.com/item/itemView.ssg?itemId=0000002910591",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/600w3000w-6-1.html"
+    ]
+   },
+   {
+    "href": "https://stocksnap.io/photo/paper-tissue-EV72FPAYVV",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/1-11-10m.html"
+    ]
+   },
+   {
+    "href": "https://stocksnap.io/photo/present-gift-206B1A2E4C",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/0.html"
+    ]
+   },
+   {
+    "href": "https://m.ssg.com/item/itemView.ssg?itemId=1000766226428",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/5-4-6.html"
+    ]
+   },
+   {
+    "href": "https://m.ssg.com/item/itemView.ssg?itemId=1000669248522",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/5-4-6.html"
+    ]
+   },
+   {
+    "href": "https://www.uniqlo.com/kr/ko/special-feature/cp/shopping-news",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/5-4-6.html"
+    ]
+   },
+   {
+    "href": "https://stocksnap.io/photo/boots-shoes-NY1J54I4RB",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/47-4-3.html"
+    ]
+   },
+   {
+    "href": "https://www.ssg.com/item/itemView.ssg?itemId=1000280058726",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/47-4-3.html"
+    ]
+   },
+   {
+    "href": "https://m.ssg.com/item/itemView.ssg?itemId=1000632938046",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/ssg-9-1ml.html"
+    ]
+   },
+   {
+    "href": "https://www.korea.kr/multi/visualNewsView.do?newsId=148937502",
+    "status": 0,
+    "error": "UND_ERR_SOCKET",
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/600w3000w-6-1.html"
+    ]
+   },
+   {
+    "href": "https://m.ssg.com/item/itemView.ssg?itemId=1000653192792",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/ssg-9-1ml.html"
+    ]
+   },
+   {
+    "href": "https://www.rawpixel.com/image/11798260/photo-image-white-background-dog-hand",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/6-11.html"
+    ]
+   },
+   {
+    "href": "https://m.ssg.com/item/itemView.ssg?itemId=1000730074703",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/6-11.html"
+    ]
+   },
+   {
+    "href": "https://www.rawpixel.com/image/5967324/black-christmas-gift-box",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/51030.html"
+    ]
+   },
+   {
+    "href": "https://stocksnap.io/photo/pattern-winter-XV8R3PQ2TZ",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/10-15-1m.html"
+    ]
+   },
+   {
+    "href": "https://www.korea.kr/news/policyNewsView.do?newsId=156657853",
+    "status": 0,
+    "error": "UND_ERR_SOCKET",
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/47-4-3.html"
+    ]
+   },
+   {
+    "href": "https://www.make2t.kr/2026/12/daiso-december-christmas-winter-items.html",
+    "status": 429,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/10-15-1m.html"
+    ]
+   },
+   {
+    "href": "https://stocksnap.io/photo/christmas-street-UPPM7VG5M4",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/2026-13.html"
+    ]
+   },
+   {
+    "href": "https://www.rawpixel.com/image/6074632/christmas-tree-ornaments",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/2-50-8.html"
+    ]
+   },
+   {
+    "href": "https://inews24.com/view/2034144",
+    "status": 403,
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/2-50-8.html"
+    ]
+   },
+   {
+    "href": "https://emed.mfds.go.kr/portal",
+    "status": 0,
+    "error": "UND_ERR_CONNECT_TIMEOUT",
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/51030.html"
+    ]
+   },
+   {
+    "href": "https://www.korea.kr/news/policyNewsView.do?newsId=148896730",
+    "status": 0,
+    "error": "The operation was aborted due to timeout",
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/6-11.html"
+    ]
+   },
+   {
+    "href": "https://www.busan.go.kr/news/totalnews01/view?dataNo=73640",
+    "status": 0,
+    "error": "UND_ERR_CONNECT_TIMEOUT",
+    "from": [
+     "https://saenghwal-hyodo.blogspot.com/2026/12/2026-13.html",
+     "https://saenghwal-hyodo.blogspot.com/2026/12/2-50-8.html"
+    ]
+   }
+  ],
+  "search": {
+   "효도템건강": 5,
+   "생활생필품": 5,
+   "계절템모음": 5,
+   "안마의자": 3,
+   "방한화": 2
+  },
+  "checked": 300,
+  "posts": [
+   {
+    "title": "KF94 마스크 대용량 가성비 비교, 100매 1만 원대부터 10종 1장당 가격 계산표",
+    "published": "2026-12-29T15:03:50.309-08:00",
+    "updated": "2026-12-29T15:03:50.309-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/kf94-100-1-10-1.html",
+    "chars": 5410,
+    "category": true,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-30-kf94-mask-price-per-sheet/summary.png"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "#s8",
+     "#s9",
+     "#s10",
+     "https://item.gmarket.co.kr/Item?goodscode=2070157570",
+     "http://item.gmarket.co.kr/Item?goodscode=2186637644",
+     "https://item.gmarket.co.kr/Item?goodscode=1962162553",
+     "https://item.gmarket.co.kr/Item?goodscode=1954465467",
+     "http://item.gmarket.co.kr/Item?goodsCode=2178181752",
+     "https://item.gmarket.co.kr/Item?goodscode=2123156484",
+     "https://emart.ssg.com/item/itemView.ssg?itemId=1000050567366&siteNo=6001&salestrNo=6005",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1033682",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1038185",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1027093",
+     "https://mfds.go.kr/webzine/202402/sub02.html",
+     "https://www.mfds.go.kr/webzine/202002/sub05.html",
+     "https://www.mfds.go.kr/brd/m_580/view.do?seq=66",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148874828",
+     "https://www.dailymedi.com/news/news_view.php?wr_id=935690",
+     "https://www.segye.com/newsView/20220503504046",
+     "https://m.sedaily.com/article/20131069",
+     "https://www.hksisaeconomy.com/news/article.html?no=1319781",
+     "https://saenghwal-hyodo.blogspot.com/search?q=생활생필품",
+     "https://saenghwal-hyodo.blogspot.com/search?q=생활생필품"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "부모님 목 어깨 안마기 비교, 3만~10만 원 7종 무게와 반품비까지 계산표",
+    "published": "2026-12-28T15:03:50.142-08:00",
+    "updated": "2026-12-28T15:03:50.142-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/310-7.html",
+    "chars": 5735,
+    "category": true,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-29-parents-neck-shoulder-massager-compare/summary.png",
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-29-parents-neck-shoulder-massager-compare/photo.jpg"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "#s8",
+     "#s9",
+     "https://www.rawpixel.com/image/14013882/image-paper-person-art",
+     "https://creativecommons.org/publicdomain/zero/1.0/",
+     "https://saenghwal-hyodo.blogspot.com/search?q=%EC%95%88%EB%A7%88%EC%9D%98%EC%9E%90",
+     "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171802/view",
+     "https://view.asiae.co.kr/en/article/2025112109080676456",
+     "https://www.consumer.go.kr/user/bbs/consumer/261/731/bbsDataView/1550.do",
+     "https://www.costco.co.kr/Appliances/Beauty-ToolsHealth-Care/Health-Care-Products/c/cos_1.9.9",
+     "https://item.gmarket.co.kr/Item?goodsCode=4637951413",
+     "https://www.ssg.com/item/itemView.ssg?itemId=1000056717629",
+     "https://emart.ssg.com/item/itemView.ssg?itemId=1000540411875&siteNo=6001&salestrNo=6005",
+     "https://cozyma.com/product/category/9",
+     "https://www.samsung.com/sec/small-appliances/cmn-700wl-d2c/CMN-700WL",
+     "https://choicemon.com/best-neck-shoulder-massager/",
+     "https://saenghwal-hyodo.blogspot.com/search?q=효도템건강",
+     "https://saenghwal-hyodo.blogspot.com/search?q=효도템건강"
+    ],
+    "noAlt": 0,
+    "credit": [
+     "사진:  작가 미상 ,  CC0  "
+    ]
+   },
+   {
+    "title": "부모님 안마의자 비교, 170만~320만 원대 7종 펼친 길이와 구독·일시불 총액 계산표",
+    "published": "2026-12-27T15:03:49.313-08:00",
+    "updated": "2026-12-27T15:03:49.313-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/170320-7.html",
+    "chars": 6036,
+    "category": true,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-28-parents-massage-chair-price-compare/summary.png"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "#s8",
+     "#s9",
+     "https://www.costco.co.kr/Appliances/Beauty-ToolsHealth-Care/Massage-Chairs/c/cos_14.3.1",
+     "https://www.lge.co.kr/category/massage-chairs",
+     "https://www.lge.co.kr/story/subscription-guide/27",
+     "https://mediahub.seoul.go.kr/archives/2003530",
+     "https://sports.khan.co.kr/article/201804251551003",
+     "https://zdnet.co.kr/view/?no=20200929114139",
+     "https://kormedi.com/1372692/",
+     "https://www.news-wa.com/amp/life/lifeinfo/2026/11/11/20261111500058",
+     "https://saenghwal-hyodo.blogspot.com/search?q=효도템건강",
+     "https://saenghwal-hyodo.blogspot.com/search?q=효도템건강"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "다이소 주방 추천템 3천 원 이하 11가지 비교, 지퍼백·종이호일·밥용기 1장당 가격 계산표",
+    "published": "2026-12-26T15:03:50.111-08:00",
+    "updated": "2026-12-26T15:03:50.111-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/3-11-1.html",
+    "chars": 4660,
+    "category": true,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-27-daiso-kitchen-items-under-3000/summary.png",
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-27-daiso-kitchen-items-under-3000/photo.jpg"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "#s8",
+     "https://stocksnap.io/photo/spice-rack-7BFHFRHPUP",
+     "https://creativecommons.org/publicdomain/zero/1.0/",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1026654",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1034746",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1024104",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1040003",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1049952",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=56339",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1046946",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1025270",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1052903",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1053565",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1018256",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1032835",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1030484",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148971982",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148923214",
+     "https://lady.khan.co.kr/cooking/article/202608101731001",
+     "https://www.segye.com/newsView/20261015507237",
+     "https://saenghwal-hyodo.blogspot.com/search?q=생활생필품",
+     "https://saenghwal-hyodo.blogspot.com/search?q=생활생필품"
+    ],
+    "noAlt": 0,
+    "credit": [
+     "사진:  Matt Bango ,  CC0  "
+    ]
+   },
+   {
+    "title": "제설제·염화칼슘 가격 비교, 10~25kg 8종 1kg당 가격과 집 앞 10㎡ 한 번 뿌리는 비용",
+    "published": "2026-12-25T15:03:49.199-08:00",
+    "updated": "2026-12-25T15:03:49.199-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/1025kg-8-1kg-10.html",
+    "chars": 5036,
+    "category": true,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-26-deicer-calcium-chloride-price-per-kg/summary.png"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "#s8",
+     "#s9",
+     "#s10",
+     "https://m.cacl94.co.kr/product/list_thumb.html?cate_no=23",
+     "https://item.gmarket.co.kr/Item?goodscode=3293519268",
+     "https://item.gmarket.co.kr/Item?goodsCode=2831259124",
+     "https://item.gmarket.co.kr/Item?buyboxtype=ad&goodscode=3338576292",
+     "https://www.foodspring.co.kr/goods/detail/1208834",
+     "https://www.foodspring.co.kr/goods/detail/888740",
+     "https://mnltap.umn.edu/guides/smartwintersalt/homeowners/rates/howmuch",
+     "https://prod-calciumchloride.oxy.com/use-responsibly/melting-ice-sidewalks/",
+     "https://stormwater.pca.state.mn.us/index.php/Winter_Parking_Lot_and_Sidewalk_Maintenance_Factsheet",
+     "https://www.extension.umd.edu/resource/melting-ice-safely",
+     "https://news.seoul.go.kr/safe/archives/12294",
+     "https://mediahub.seoul.go.kr/archives/2006482",
+     "https://www.segye.com/newsView/20241128519464",
+     "https://lady.khan.co.kr/issue/article/202601211708001",
+     "https://plan.danawa.com/info/?nPlanSeq=13359",
+     "https://saenghwal-hyodo.blogspot.com/search?q=계절템모음",
+     "https://saenghwal-hyodo.blogspot.com/search?q=계절템모음"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "보온병·텀블러 가성비 비교, 5천~4만 원대 9종 100ml당 가격과 24시간 보온 시험",
+    "published": "2026-12-24T15:03:49.040-08:00",
+    "updated": "2026-12-24T15:03:49.040-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/54-9-100ml-24.html",
+    "chars": 4600,
+    "category": true,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-25-thermos-tumbler-price-per-100ml/summary.png"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "#s8",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=156618479",
+     "https://biz.sbs.co.kr/amp/article/20000159850",
+     "https://news.tf.co.kr/read/ogmeta/2080479.htm",
+     "https://korea.kr/news/visualNewsView.do?newsId=148883397",
+     "https://impfood.mfds.go.kr/CFBBB02F02/getCntntsDetail?cntntsSn=282428",
+     "https://www.ytn.co.kr/_ln/0105_202209151340152171",
+     "https://www.khan.co.kr/article/202606131600001",
+     "https://www.thermos.jp/english/product/detail/ffx-501.html",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1048843",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1036160",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1063576",
+     "https://www.costco.co.kr/HomeKitchen/Dining/Thermal/LockLock-Light-Weight-Tumbler-500ml-2PK/p/675031",
+     "https://www.kurly.com/goods/1002139532",
+     "https://www.kurly.com/goods/1000776018",
+     "https://www.ssg.com/item/itemView.ssg?itemId=1000617382765",
+     "https://www.ssg.com/item/itemView.ssg?itemId=1000543764189",
+     "https://item.gmarket.co.kr/Item?goodscode=2346524571",
+     "https://saenghwal-hyodo.blogspot.com/search?q=생활생필품",
+     "https://saenghwal-hyodo.blogspot.com/search?q=생활생필품"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "부모님 방한용품 비교, 귀마개·넥워머·장갑 12종 배송비 포함 가격 계산표",
+    "published": "2026-12-23T15:03:49.459-08:00",
+    "updated": "2026-12-23T15:03:49.459-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/12.html",
+    "chars": 4443,
+    "category": true,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-24-parents-ear-neck-gloves-price-compare/summary.png"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "#s8",
+     "#s9",
+     "https://saenghwal-hyodo.blogspot.com/search?q=방한화",
+     "https://www.kdca.go.kr/bbs/kdca/46/311113/download.do",
+     "https://www.kdca.go.kr/bbs/kdca/42/309770/artclView.do",
+     "https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=214",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148924024",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1053706",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1082032",
+     "https://item.gmarket.co.kr/Item?goodsCode=2259682012",
+     "https://item.gmarket.co.kr/Item?goodsCode=2633841263",
+     "https://item.gmarket.co.kr/Item?goodscode=2248798445",
+     "http://item.gmarket.co.kr/Item?goodscode=640880182",
+     "https://item.gmarket.co.kr/Item?goodsCode=1667596315",
+     "http://item.gmarket.co.kr/Item?goodscode=2732621284",
+     "https://item.gmarket.co.kr/Item?goodsCode=2720683285",
+     "https://m.ssg.com/item/itemView.ssg?itemId=1000057349920",
+     "https://shinsegaemall.ssg.com/item/itemView.ssg?itemId=1000575353799",
+     "https://www.ssg.com/item/itemView.ssg?itemId=1000630877756",
+     "https://saenghwal-hyodo.blogspot.com/search?q=계절템모음",
+     "https://saenghwal-hyodo.blogspot.com/search?q=계절템모음"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "부모님 방 가습기 비교, 3만~30만 원대 7종 화상 위험과 물 1L당 전기요금 계산표",
+    "published": "2026-12-22T15:03:49.291-08:00",
+    "updated": "2026-12-22T15:03:49.291-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/330-7-1l.html",
+    "chars": 5480,
+    "category": true,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-23-parents-room-humidifier-compare/summary.png"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "#s8",
+     "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156724174",
+     "https://www.khan.co.kr/article/202402061404011",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148923959",
+     "https://www.wikitree.co.kr/articles/1178984",
+     "https://www.epa.gov/indoor-air-quality-iaq/use-and-care-home-humidifiers",
+     "https://m.korea.kr/multi/visualNewsView.do?newsId=148929630&pWise=mSub&pWiseSub=C6",
+     "https://www.news-wa.com/amp/life/lifeinfo/2026/11/11/20261111500058",
+     "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1282184",
+     "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1359969",
+     "https://store.ohou.se/goods/3834059",
+     "https://gola4u.com/humidifier-recommendation/",
+     "https://winix.com/product/2132",
+     "https://choicemon.com/humidifier-recommend/",
+     "https://www.newte.kr/shop_view/?idx=83",
+     "https://www.lge.co.kr/product/humidifiers/hw500das-akor1",
+     "https://compuzone.co.kr/product/product_detail.htm?ProductNo=1311639&BigDivNo=&MediumDivNo=1360&DivNo=0",
+     "https://saenghwal-hyodo.blogspot.com/search?q=계절템모음",
+     "https://saenghwal-hyodo.blogspot.com/search?q=계절템모음"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "2027 큰글씨 달력 비교, 부모님용 벽걸이·탁상 9종 크기와 한 달당 가격 계산표",
+    "published": "2026-12-21T15:03:50.138-08:00",
+    "updated": "2026-12-21T15:03:50.138-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/2027-9.html",
+    "chars": 4770,
+    "category": true,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-22-parents-large-print-calendar-2027/summary.png",
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-22-parents-large-print-calendar-2027/photo.jpg"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "https://www.rawpixel.com/image/14326822/elephanta-calendar-theodule-deveria",
+     "https://creativecommons.org/publicdomain/zero/1.0/",
+     "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156768474",
+     "https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027",
+     "https://www.yes24.com/product/goods/196013124",
+     "https://www.yes24.com/product/goods/195273597",
+     "https://www.yes24.com/product/goods/196020377",
+     "https://indigostory.co.kr/",
+     "https://www.wendybook.com/book/detail/403807",
+     "https://www.fallindesign.com/lunar-korean-retro-a4-wall-calendar/",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1087584",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1087587",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1087591",
+     "https://news.jkn.co.kr/post/1148432",
+     "https://www.koreatimes.co.kr/business/banking-finance/20261208/calendar-craze-koreans-scramble-for-bank-giveaways",
+     "https://saenghwal-hyodo.blogspot.com/search?q=계절템모음",
+     "https://saenghwal-hyodo.blogspot.com/search?q=계절템모음"
+    ],
+    "noAlt": 0,
+    "credit": [
+     "사진:  thegetty ,  CC0  "
+    ]
+   },
+   {
+    "title": "부모님 극세사 차렵이불 가성비 비교, 퀸 6만~18만 원대 6종 1㎡당 가격 계산표",
+    "published": "2026-12-20T15:03:50.148-08:00",
+    "updated": "2026-12-20T15:03:50.148-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/618-6-1.html",
+    "chars": 5499,
+    "category": true,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-21-parents-microfiber-comforter-price-compare/summary.png",
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-21-parents-microfiber-comforter-price-compare/photo.jpg"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "https://www.flickr.com/photos/14771153@N04/52539635791",
+     "https://creativecommons.org/licenses/by/2.0/",
+     "https://www.costco.co.kr/p/666891",
+     "https://www.costco.co.kr/p/673779",
+     "https://www.kurly.com/goods/1000325199",
+     "https://m.ssg.com/item/itemView.ssg?itemId=1000517873579",
+     "https://www.ssg.com/item/itemView.ssg?itemId=1000266013415",
+     "https://www.ssg.com/item/itemView.ssg?itemId=1000188933272",
+     "https://mobile.newsis.com/view/NISX20211102_0001636773",
+     "https://saenghwal-hyodo.blogspot.com/search?q=계절템모음",
+     "https://saenghwal-hyodo.blogspot.com/search?q=계절템모음"
+    ],
+    "noAlt": 0,
+    "credit": [
+     "사진:  slgckgc ,  CC BY  "
+    ]
+   },
+   {
+    "title": "[공지] 비교 기준과 가격 계산 방법 - 이 블로그가 상품을 고르는 원칙",
+    "published": "2026-12-20T05:03:49.562-08:00",
+    "updated": "2026-12-20T05:03:49.562-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/blog-post_20.html",
+    "chars": 1414,
+    "category": false,
+    "images": [],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "부모님 방 전기히터·온풍기 전기요금 비교, 600W~3,000W 6종 1시간당 요금 계산표",
+    "published": "2026-12-19T15:03:49.720-08:00",
+    "updated": "2026-12-19T15:03:49.720-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/600w3000w-6-1.html",
+    "chars": 6550,
+    "category": false,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-20-parents-room-heater-electricity-cost/summary.png"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1266109",
+     "https://www.kurly.com/goods/1000273431",
+     "https://www.kurly.com/goods/1001453879",
+     "https://www.ssg.com/item/itemView.ssg?itemId=0000002910591",
+     "https://www.costco.co.kr/Appliances/Seasonal-Appliances/Heaters/Winix-PTC-Ceramic-Heater-White/p/525776-WH",
+     "https://www.costco.co.kr/c/tc_FY27P3W4_Heater",
+     "https://www.kolonmall.com/Brands/lumena/Product/K1729220411782067BE01",
+     "https://choicemon.com/home-heater-recommend/",
+     "https://www.news-wa.com/amp/life/lifeinfo/2026/11/11/20261111500058",
+     "https://glasswallet.com/calculate/heater-electricity-cost/electric-heater-types",
+     "https://www.nocutnews.co.kr/news/6438845",
+     "https://www.korea.kr/multi/visualNewsView.do?newsId=148937502"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "두루마리 화장지 1롤당 가격 비교, 소비자원 시험 11종 10m당 가격 계산표",
+    "published": "2026-12-18T17:03:50.027-08:00",
+    "updated": "2026-12-18T17:03:50.027-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/1-11-10m.html",
+    "chars": 4790,
+    "category": false,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-14-toilet-paper-price-per-roll/summary.png",
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-14-toilet-paper-price-per-roll/photo.jpg"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "https://stocksnap.io/photo/paper-tissue-EV72FPAYVV",
+     "https://creativecommons.org/publicdomain/zero/1.0/",
+     "https://foodtoday.or.kr/news/article.html?no=208647",
+     "https://www.fnnews.com/news/202610081207159976",
+     "https://view.asiae.co.kr/en/article/2026100817205290660",
+     "https://mediahub.seoul.go.kr/archives/2005377"
+    ],
+    "noAlt": 0,
+    "credit": [
+     "사진:  Richard Revel ,  CC0  "
+    ]
+   },
+   {
+    "title": "다이소 겨울 보습용품 비교, 1천~5천 원 가습기 3종·립밤·핸드크림·마스크팩과 1ml·1매당 가격",
+    "published": "2026-12-18T15:03:50.410-08:00",
+    "updated": "2026-12-18T15:03:50.410-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/15-3-1ml1.html",
+    "chars": 5376,
+    "category": false,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-19-daiso-winter-moisture-items/summary.png"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1051084",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1067691",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1079953",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1079955",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1035214",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=31386",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1010719",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1052590",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1058211",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1040077",
+     "https://www.wikitree.co.kr/articles/1178984",
+     "https://m.korea.kr/news/policyNewsView.do?newsId=148923959"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "크리스마스 아이 선물 고르기, 0세부터 초등 고학년까지 나이별 추천과 예산별 조합 계산",
+    "published": "2026-12-18T02:11:31.805-08:00",
+    "updated": "2026-12-18T02:11:31.805-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/0.html",
+    "chars": 5260,
+    "category": false,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-12-kids-christmas-gift-by-age/summary.png",
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-12-kids-christmas-gift-by-age/photo.jpg"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "#s8",
+     "#s9",
+     "https://stocksnap.io/photo/present-gift-206B1A2E4C",
+     "https://creativecommons.org/publicdomain/zero/1.0/",
+     "https://m.seoul.co.kr/news/2026/03/12/20260312500124",
+     "https://segye.com/newsView/20260802511724",
+     "https://www.easylaw.go.kr/CSA/template/hwp/csm/631/6-3-1-29/parsed/content.view.html",
+     "https://jungtoys.com/layout/basic/xmas_prepare_2026.html",
+     "https://kr.trip.com/blog/christmas-gift-ideas/",
+     "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1251951",
+     "https://choicemon.com/kids-smartwatch/"
+    ],
+    "noAlt": 0,
+    "credit": [
+     "사진:  Daria Nepriakhina ,  CC0  "
+    ]
+   },
+   {
+    "title": "부모님 발열내의·내복 가성비 비교, 다이소 5천 원부터 4만 원대까지 6종과 히트텍 보온율 시험",
+    "published": "2026-12-17T15:03:50.598-08:00",
+    "updated": "2026-12-17T15:03:50.598-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/5-4-6.html",
+    "chars": 4949,
+    "category": false,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-18-parents-thermal-underwear-price-compare/summary.png"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "#s8",
+     "https://www.wikitree.co.kr/articles/1161841",
+     "https://www.news-wa.com/amp/life/lifeinfo/2026/10/05/20261005500040",
+     "https://www.costco.co.kr/ClothingBagsAccessories/Underwear-for-Men/Underwear-TopSet-for-Men/Codes-Combine-Mens-Base-Layer-Set/p/699778",
+     "https://www.costco.co.kr/ClothingBagsAccessories/Underwear-for-Men/Underwear-TopSet-for-Men/Puma-Warmwear-Set/p/692561",
+     "https://m.ssg.com/item/itemView.ssg?itemId=1000766226428",
+     "https://m.ssg.com/item/itemView.ssg?itemId=1000669248522",
+     "https://www.uniqlo.com/kr/ko/special-feature/cp/shopping-news",
+     "https://www.uniqlo.com/kr/ko/products/E479525-000/00",
+     "https://www.uniqlo.com/kr/ko/products/E450529-000/00",
+     "https://news.sbs.co.kr/news/endPage.do?news_id=N1006597362",
+     "https://consumernews.co.kr/news/articleView.html?idxno=640924",
+     "https://www.kdca.go.kr/bbs/kdca/42/309770/artclView.do",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148772653"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "부모님 겨울 방한화·미끄럼방지 신발 비교, 4만~7만 원대 4종과 3천 원 도시형 아이젠",
+    "published": "2026-12-16T15:03:50.149-08:00",
+    "updated": "2026-12-16T15:03:50.149-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/47-4-3.html",
+    "chars": 4946,
+    "category": false,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-17-parents-winter-anti-slip-shoes-ice-cleats/summary.png",
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-17-parents-winter-anti-slip-shoes-ice-cleats/photo.jpg"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "https://stocksnap.io/photo/boots-shoes-NY1J54I4RB",
+     "https://creativecommons.org/publicdomain/zero/1.0/",
+     "https://www.costco.co.kr/ClothingBagsAccessories/Womens-Shoes/Casual-Shoes-For-Women/Nepa-Sherpa-Padding-Slip-On/p/671697",
+     "https://www.costco.co.kr/p/743247",
+     "https://www.costco.co.kr/ClothingBagsAccessories/Womens-Shoes/Casual-Shoes-For-Women/K2-Padding-Slipon-Shoes/p/743880",
+     "https://www.costco.co.kr/p/694447",
+     "https://www.costco.co.kr/p/7771757",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1034700",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1034702",
+     "https://www.ssg.com/item/itemView.ssg?itemId=1000280058726",
+     "https://www.wikitree.co.kr/articles/1177405",
+     "https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=214",
+     "https://www.korea.kr/news/customizedNewsView.do?newsId=148937358",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=156657853"
+    ],
+    "noAlt": 0,
+    "credit": [
+     "사진:  Freestocks.org ,  CC0  "
+    ]
+   },
+   {
+    "title": "바디로션 대용량 가성비 비교, 다이소·코스트코·SSG 9종 1ml당 가격 계산표와 소비자원 보습 시험",
+    "published": "2026-12-15T15:03:50.199-08:00",
+    "updated": "2026-12-15T15:03:50.199-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/ssg-9-1ml.html",
+    "chars": 5025,
+    "category": false,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-16-body-lotion-price-per-ml/summary.png"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148924003",
+     "https://view.asiae.co.kr/en/article/2023122013075488140",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1042246",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1080387",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1053460",
+     "https://www.costco.co.kr/BeautyHouseholdPersonal-Care/BathBodyOral-Care/Body-LotionBody-Cream/Ziaja-Goats-Milk-Body-Lotion-400ml-x-3/p/686608",
+     "https://m.ssg.com/item/itemView.ssg?itemId=1000632938046",
+     "https://www.costco.co.kr/BeautyHouseholdPersonal-Care/BathBodyOral-Care/Body-LotionBody-Cream/Himalaya-Nourishing-Body-Lotion-400ml-x-2/p/658905",
+     "https://www.costco.co.kr/BeautyHouseholdPersonal-Care/Beauty/LotionCream/Cetaphil-Moisturizing-Lotion-591ml-x-2ct/p/872055",
+     "https://www.costco.co.kr/BeautyHouseholdPersonal-Care/BathBodyOral-Care/Body-LotionBody-Cream/Aveeno-Daily-Body-Lotion-1L/p/659217",
+     "https://m.ssg.com/item/itemView.ssg?itemId=1000653192792",
+     "https://www.amc.seoul.kr/asan/mobile/healthinfo/disease/diseaseDetail.do?contentId=32470",
+     "https://www.nhis.or.kr/magazin/162/html/sub7.html"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "핫팩 가성비 비교, 붙이는 핫팩·주머니 핫팩 6종 1개당·1시간당 가격 계산표",
+    "published": "2026-12-14T15:03:50.517-08:00",
+    "updated": "2026-12-14T15:03:50.517-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/6-11.html",
+    "chars": 4917,
+    "category": false,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-15-hot-pack-price-per-hour/summary.png",
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-15-hot-pack-price-per-hour/photo.jpg"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "https://www.rawpixel.com/image/11798260/photo-image-white-background-dog-hand",
+     "https://creativecommons.org/publicdomain/zero/1.0/",
+     "https://www.costco.co.kr/SportsFitnessCamping/Winter-Sports/Inlife-Attachable-Body-Warmer-50g-x-60ea/p/669870",
+     "https://www.costco.co.kr/p/674546",
+     "https://www.costco.co.kr/SportsFitnessCamping/Winter-Sports/Inlife-Pocket-Warmer-170g-x-30ea/p/684832",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=41287",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=60738",
+     "https://m.ssg.com/item/itemView.ssg?itemId=1000730074703",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148896730",
+     "https://v.daum.net/v/PbYoZ1YCCj",
+     "https://www.wikitree.co.kr/articles/1172673"
+    ],
+    "noAlt": 0,
+    "credit": [
+     "사진:  lacma ,  CC0  "
+    ]
+   },
+   {
+    "title": "부모님 크리스마스 선물 추천, 5만·10만·30만 원대와 형제 공동 선물 비교",
+    "published": "2026-12-12T20:03:50.647-08:00",
+    "updated": "2026-12-12T20:03:50.647-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/51030.html",
+    "chars": 4111,
+    "category": false,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-12-parents-christmas-gift-by-budget/summary.png",
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-12-parents-christmas-gift-by-budget/photo.jpg"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "#s8",
+     "#s9",
+     "https://www.rawpixel.com/image/5967324/black-christmas-gift-box",
+     "https://creativecommons.org/publicdomain/zero/1.0/",
+     "https://mediahub.seoul.go.kr/archives/1152465",
+     "https://www.mfds.go.kr/brd/m_768/view.do?seq=3658",
+     "https://emed.mfds.go.kr/portal",
+     "https://www.nhis.or.kr"
+    ],
+    "noAlt": 0,
+    "credit": [
+     "사진:  작가 미상 ,  CC0  "
+    ]
+   },
+   {
+    "title": "다이소 겨울 추천템 10가지, 1천~5천 원 단열·방한용품 비교와 1m당 가격",
+    "published": "2026-12-12T17:03:51.778-08:00",
+    "updated": "2026-12-12T17:03:51.778-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/10-15-1m.html",
+    "chars": 5040,
+    "category": false,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-12-daiso-winter-heating-saving-items/summary.png",
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-12-daiso-winter-heating-saving-items/photo.jpg"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "#s8",
+     "https://stocksnap.io/photo/pattern-winter-XV8R3PQ2TZ",
+     "https://creativecommons.org/publicdomain/zero/1.0/",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=56733",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=56731",
+     "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1018206",
+     "https://v.daum.net/v/XxnokZdzUd",
+     "https://www.news-wa.com/article/life/lifeinfo/2026/11/19/20261119500068",
+     "https://www.wikitree.co.kr/articles/1182177",
+     "https://www.hankyung.com/article/202611274073H",
+     "https://www.make2t.kr/2026/12/daiso-december-christmas-winter-items.html"
+    ],
+    "noAlt": 0,
+    "credit": [
+     "사진:  Lukas ,  CC0  "
+    ]
+   },
+   {
+    "title": "부모님 방 전기요·탄소매트·온수매트 비교, 한 달 전기요금 계산과 소비자원 시험 결과",
+    "published": "2026-12-12T15:03:52.768-08:00",
+    "updated": "2026-12-12T15:03:52.768-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/blog-post_12.html",
+    "chars": 4872,
+    "category": false,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-13-parents-electric-mat-vs-water-mat/summary.png",
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-13-parents-electric-mat-vs-water-mat/photo.jpg"
+    ],
+    "links": [
+     "#s1",
+     "#s2",
+     "#s3",
+     "#s4",
+     "#s5",
+     "#s6",
+     "#s7",
+     "https://www.flickr.com/photos/27656017@N02/52587417379",
+     "https://creativecommons.org/licenses/by/2.0/",
+     "https://www.nocutnews.co.kr/news/6441548",
+     "https://www.wikitree.co.kr/articles/1101523",
+     "https://www.korea.kr/news/policyNewsView.do?newsId=148975999",
+     "https://mediahub.seoul.go.kr/archives/2000132",
+     "https://glasswallet.com/calculate/electricity-bill/progressive-rate/",
+     "https://www.ajd.co.kr/contents/basic-tip/guide/%EC%98%A8%EC%88%98%EB%A7%A4%ED%8A%B8",
+     "https://glasswallet.com/calculate/heater-electricity-cost/hot-water-mat-vs-electric-blanket",
+     "https://choicemon.com/water-mat-recommend/"
+    ],
+    "noAlt": 0,
+    "credit": [
+     "사진:  tdlucas5000 ,  CC BY  "
+    ]
+   },
+   {
+    "title": "2026 크리스마스 축제·마켓 일정, 서울·부산·강릉·광주·함평 13곳 날짜와 운영시간 비교",
+    "published": "2026-12-12T03:11:31.658-08:00",
+    "updated": "2026-12-12T03:11:31.658-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/2026-13.html",
+    "chars": 4945,
+    "category": false,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-12-christmas-festival-market-2026/summary.png",
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-12-christmas-festival-market-2026/photo.jpg"
+    ],
+    "links": [
+     "https://stocksnap.io/photo/christmas-street-UPPM7VG5M4",
+     "https://creativecommons.org/publicdomain/zero/1.0/",
+     "https://mediahub.seoul.go.kr/archives/2020167",
+     "https://news.seoul.go.kr/culture/archives/535603",
+     "https://www.busan.go.kr/news/totalnews01/view?dataNo=73640",
+     "https://www.fnnews.com/news/202611191608523022",
+     "https://news.tf.co.kr/read/ogmeta/2398071.htm",
+     "https://www.wikitree.co.kr/articles/1175452",
+     "https://kr.listeningmind.com/2026-year-end-trend-report/"
+    ],
+    "noAlt": 0,
+    "credit": [
+     "사진:  Mary ,  CC0  "
+    ]
+   },
+   {
+    "title": "크리스마스 트리 파는 곳 비교, 다이소 2천 원부터 백화점 50만 원대까지와 오너먼트·기념품 사기 좋은 마켓 8곳",
+    "published": "2026-12-12T03:11:31.407-08:00",
+    "updated": "2026-12-12T03:11:31.407-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/2-50-8.html",
+    "chars": 4850,
+    "category": false,
+    "images": [
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-12-christmas-tree-ornament-where-to-buy/summary.png",
+     "https://raw.githubusercontent.com/eowkdqn37-bot/blog-auto/main/posts/images/2026-12-12-christmas-tree-ornament-where-to-buy/photo.jpg"
+    ],
+    "links": [
+     "https://www.rawpixel.com/image/6074632/christmas-tree-ornaments",
+     "https://creativecommons.org/publicdomain/zero/1.0/",
+     "https://biz.heraldcorp.com/article/10952039",
+     "https://www.daisomall.co.kr/ds/spexhbt/C211?exbtNo=2227",
+     "https://kr.listeningmind.com/2026-year-end-trend-report/",
+     "https://viva100.com/article/20261030500153",
+     "https://inews24.com/view/2034144",
+     "https://www.koreancenter.or.kr/news/articleView.html?idxno=1449871",
+     "https://mediahub.seoul.go.kr/archives/2020167",
+     "https://www.busan.go.kr/news/totalnews01/view?dataNo=73640"
+    ],
+    "noAlt": 0,
+    "credit": [
+     "사진:  작가 미상 ,  CC0  "
+    ]
+   },
+   {
+    "title": "[공지] 문의하기",
+    "published": "2026-12-12T03:03:49.463-08:00",
+    "updated": "2026-12-12T03:03:49.463-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/blog-post.html",
+    "chars": 782,
+    "category": false,
+    "images": [],
+    "links": [
+     "mailto:eowkdqn37@gmail.com"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "[공지] 개인정보처리방침",
+    "published": "2026-12-12T03:03:49.330-08:00",
+    "updated": "2026-12-12T03:03:49.330-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/blog-post.html",
+    "chars": 1197,
+    "category": false,
+    "images": [],
+    "links": [
+     "https://adssettings.google.com",
+     "https://www.aboutads.info",
+     "https://policies.google.com/technologies/ads?hl=ko",
+     "mailto:eowkdqn37@gmail.com"
+    ],
+    "noAlt": 0,
+    "credit": []
+   },
+   {
+    "title": "[공지] 블로그 소개 - 생필품과 효도템 연구소",
+    "published": "2026-12-12T03:03:49.036-08:00",
+    "updated": "2026-12-12T03:03:49.036-08:00",
+    "labels": [],
+    "url": "https://saenghwal-hyodo.blogspot.com/2026/12/blog-post.html",
+    "chars": 1177,
+    "category": false,
+    "images": [],
+    "links": [
+     "mailto:eowkdqn37@gmail.com"
+    ],
+    "noAlt": 0,
+    "credit": []
+   }
+  ]
+ }
+}
