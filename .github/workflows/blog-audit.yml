@@ -1,0 +1,27 @@
+name: 블로그 전체 점검
+
+# 두 블로그의 모든 글에서 겹친 주소, 깨진 사진·링크를 찾아 posts/screens/audit.json 에 적습니다.
+# 사용: workflow_dispatch 로 실행하거나, claude/** 브랜치에 tools/audit.js 를 바꿔 push.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/audit.js"]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/audit.js
+      - if: always()
+        run: cat posts/screens/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit
+          path: posts/screens/audit.json

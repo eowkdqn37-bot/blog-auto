@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: ["tools/check_urls.txt", "tools/screens.js", "tools/audit.js"]
+    paths: ["tools/check_urls.txt", "tools/screens.js"]
 
 permissions:
   contents: write
@@ -14,7 +14,7 @@ permissions:
 jobs:
   shot:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,7 +25,6 @@ jobs:
           npx playwright install --with-deps chromium >/dev/null
           sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
           node tools/screens.js
-          node tools/audit.js
       - run: |
           git config user.name "blog-auto bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
