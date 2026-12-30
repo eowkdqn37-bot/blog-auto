@@ -1,0 +1,26 @@
+name: 블로그 전체 점검
+
+# 두 블로그의 모든 글에서 겹친 주소, 깨진 사진·링크를 찾아 posts/screens/audit.json 에 적습니다.
+# 사용: claude/** 브랜치에 tools/audit.js 를 바꿔 push.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/audit.js"]
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/audit.js
+      - run: |
+          git config user.name "blog-auto bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f posts/screens/audit.json
+          git diff --cached --quiet && exit 0
+          git commit -m "블로그 점검 결과"
+          git push origin "HEAD:$GITHUB_REF_NAME"
