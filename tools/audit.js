@@ -33,7 +33,7 @@ async function audit(b) {
     (byUrl[p.url] = byUrl[p.url] || []).push(p.title);
     [...p.images, ...p.links].filter(h => /^https?:/.test(h)).forEach(h => { (uses[h] = uses[h] || new Set()).add(p.url); });
   });
-  const o = { count: posts.length, duplicateUrls: Object.entries(byUrl).filter(([, t]) => t.length > 1), missingInternal: [], bad: [], search: {} };
+  const o = { count: posts.length, duplicateUrls: Object.entries(byUrl).filter(([, t]) => t.length > 1), missingInternal: [], broken: [], unverified: [], search: {} };
   const internal = h => h.startsWith(b.url);
   Object.keys(uses).filter(h => internal(h) && /\/\d{4}\/\d\d\//.test(h) && !byUrl[h.split(/[?#]/)[0]])
     .forEach(h => o.missingInternal.push({ href: h, from: [...uses[h]] }));
@@ -48,7 +48,10 @@ async function audit(b) {
   await Promise.all(Array.from({ length: 10 }, async () => {
     while (queue.length) {
       const h = queue.shift(), g = await get(h);
-      if (g.status !== 200) o.bad.push({ href: h, status: g.status, error: g.error, from: [...uses[h]] });
+      // 404·410만 진짜 깨진 링크. 403이나 연결 끊김은 사이트가 자동 접속을 막은 것일 수 있어 따로 적음
+      const row = { href: h, status: g.status, error: g.error, from: [...uses[h]] };
+      if (g.status === 404 || g.status === 410) o.broken.push(row);
+      else if (g.status !== 200) o.unverified.push(row);
     }
   }));
   o.posts = posts;

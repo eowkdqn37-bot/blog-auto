@@ -14,11 +14,12 @@ const CONFIG = {
   SHEET_TAB: '글목록',
   SETTINGS_TAB: '설정',
   BLOG_FEED: 'https://eowkdqn37.blogspot.com/feeds/posts/default?alt=json&max-results=50',
-  MAX_PER_RUN: 2,
+  // 한 번(1시간)에 1개만 보냄: 같은 순간에 여러 통을 보내면 글이 사라지거나 두 글이 같은 주소를 갖게 됨 (2026-12-12 쇼핑 공지 3개)
+  MAX_PER_RUN: 1,
   SHOP_TAB: '쇼핑글목록',     // 쇼핑 블로그 글 기록 탭 (없으면 자동으로 만듦)
   SHOP_ADDRESS_CELL: 'B3',   // 설정 탭: 쇼핑 블로그의 "이메일로 게시" 주소
   SHOP_FEED: 'https://saenghwal-hyodo.blogspot.com/feeds/posts/default?alt=json&max-results=50',
-  SHOP_MAX_PER_RUN: 3,
+  SHOP_MAX_PER_RUN: 1,
   RESEND: '다시보내기',       // 쇼핑글목록 E칸에 이 말을 적으면 그 글을 한 번 더 보냄
 };
 
@@ -47,13 +48,15 @@ function checkAndPublish() {
     if (post === false) return;
     if (!post) { sent.push(f.key); return; }
     MailApp.sendEmail({ to: address, subject: post.title, htmlBody: post.html, name: 'blog-auto' });
-    markRow_(ss, post.keyword, ['완료', post.title, '확인중', now_(), '이메일 발행']);
+    // 보낸 직후 바로 기록: 뒤에서 오류가 나도 같은 글을 두 번 보내지 않도록
     sent.push(f.key);
+    props.setProperty('sent', JSON.stringify(sent.slice(-300)));
+    markRow_(ss, post.keyword, ['완료', post.title, '확인중', now_(), '이메일 발행']);
     count++;
     Logger.log('발행 요청: ' + post.title);
   });
-  if (shopAddress.indexOf('@blogger.com') >= 0) count += publishShop_(ss, shopAddress);
   props.setProperty('sent', JSON.stringify(sent.slice(-300)));
+  if (shopAddress.indexOf('@blogger.com') >= 0) count += publishShop_(ss, shopAddress);
   Logger.log('확인 완료: 대기 글 ' + files.length + '개, 이번에 보낸 글 ' + count + '개');
   fillUrls_(ss);
   fillShopUrls_(ss);
@@ -123,7 +126,8 @@ function fillShopUrls_(ss) {
   var links = {};
   (JSON.parse(res.getContentText()).feed.entry || []).forEach(function (e) {
     var alt = (e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0];
-    if (alt) links[e.title.$t.trim()] = alt.href;
+    // 피드는 최신순: 제목이 같으면 가장 최근 글의 주소를 씀
+    if (alt && !links[e.title.$t.trim()]) links[e.title.$t.trim()] = alt.href;
   });
   rows.forEach(function (r, i) {
     if (r[3] === '확인중' && links[String(r[0]).trim()]) sh.getRange(i + 2, 5).setValue(links[String(r[0]).trim()]);
@@ -181,7 +185,8 @@ function fillUrls_(ss) {
   var links = {};
   (JSON.parse(res.getContentText()).feed.entry || []).forEach(function (e) {
     var alt = (e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0];
-    if (alt) links[e.title.$t.trim()] = alt.href;
+    // 피드는 최신순: 제목이 같으면 가장 최근 글의 주소를 씀
+    if (alt && !links[e.title.$t.trim()]) links[e.title.$t.trim()] = alt.href;
   });
   rows.forEach(function (r, i) {
     if (r[1] === '확인중' && links[String(r[0]).trim()]) sh.getRange(i + 2, 5).setValue(links[String(r[0]).trim()]);
