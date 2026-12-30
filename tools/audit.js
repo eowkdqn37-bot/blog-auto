@@ -60,3 +60,4 @@ async function audit(b) {
   fs.writeFileSync('posts/screens/audit.json', JSON.stringify(Object.fromEntries(names.map((n, i) => [n, done[i]])), null, 1));
   process.exit(done.some(d => d.error) ? 1 : 0);
 })();
+// 결과는 실행한 브랜치에 저장됩니다.
